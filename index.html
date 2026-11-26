@@ -29,9 +29,9 @@ header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px
 .btn.pri{background:var(--brand);color:var(--bg);border-color:var(--brand)}
 .ctab{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 14px}.ctab .chd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--brand) 10%,var(--bg));border-bottom:1px solid var(--line);padding:8px 12px}.ctab .chd b{font-size:15px;color:var(--brand)}.ctab .chd span{font-size:12px;color:var(--mute)}
 .ctab table{font-size:13px}.ctab td.ex{text-align:left;white-space:normal;color:var(--mute)}.ctab td.v{font-weight:700}.ctab tr.res td{background:color-mix(in srgb,var(--slab) 22%,transparent)}.ctab .cn{padding:6px 12px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
-.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:12px 0 22px}.acard{border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:12px 0 22px}.acard{border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
 .av{width:58px;height:58px;border-radius:50%;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}.acard h4{margin:0;font-size:17px}.acard p{margin:2px 0;color:var(--mute);font-size:13.5px}.acard a{color:var(--acc)}
-.acard p.aintro{color:var(--ink);line-height:1.5;margin:6px 0 8px}.acard a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600}.acard a.lnk svg{flex:none}
+.acard p.role{color:var(--acc);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:2px 0 0}.acard p.aintro{color:var(--ink);line-height:1.5;margin:6px 0 8px}.acard a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600}.acard a.lnk svg{flex:none}
 .foot{margin-top:40px;border-top:3px solid var(--brand);padding:18px 0 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:18px 28px;font-size:12.5px;color:var(--mute);align-items:start}
 .foot .fb{display:flex;gap:10px;align-items:center}.foot .fb svg{width:38px;height:38px;flex:none}.foot b{color:var(--ink)}.foot a{color:var(--acc)}
 .foot .fa{display:grid;grid-template-columns:1fr 1fr;gap:10px}.foot .fa div{border-left:3px solid var(--brand);padding-left:10px;line-height:1.5}
@@ -79,6 +79,9 @@ p.lead{color:var(--mute);margin:0 0 14px;max-width:80ch}
 .tile b{display:block;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tile span{font-size:12.5px;color:var(--mute)}
 .tile.key{background:var(--slab);color:var(--slabInk);border-color:var(--slab)}.tile.key span{color:#3a3a2a}
+.tile.kv2{display:flex;flex-direction:column;gap:6px;padding:12px 14px}.tile.kv2 .tt{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;min-height:2.6em}
+.tile.kv2 .tv{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.tile.kv2 .tv span{font-size:13px;color:var(--mute)}
+.tile.kv2 .tv b{display:inline;font-size:19px}.tile.key.kv2 .tt{color:#3a3a2a}.tile.key.kv2 b.big{font-size:24px}
 .w{color:var(--wind)}.t{color:var(--tor)}
 .vbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
 .vbar label{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
@@ -102,6 +105,7 @@ th{font-size:12.5px;color:var(--mute);font-weight:700;vertical-align:bottom}
 th:first-child,td:first-child,td.l,th.l{text-align:left;white-space:normal}
 tr.sub td{color:var(--mute);font-size:12.5px}
 td.pos{color:var(--posL)}td.neg{color:var(--negL)}
+.zleg{margin-top:10px}.zleg td.sw{width:20px;padding-right:0}.zleg td.sw i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:middle}.zleg td.l{font-weight:600;white-space:nowrap}.zlnote{margin:8px 0 0}.zlcap{margin:10px 0 0;font-weight:600}.zleg{margin-top:4px}
 td.gov{font-weight:700}
 .badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap}
 .badge.w{background:color-mix(in srgb,var(--wind) 16%,transparent)}.badge.t{background:color-mix(in srgb,var(--tor) 18%,transparent)}
@@ -153,12 +157,11 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
   <div class="chips" id="modelLead"></div>
   <div id="warnBox"></div>
   <div class="vbar" id="viewBar">
-    <label><span>Load set</span><select id="vSet"><option value="mw27">MWFRS – Directional (Ch. 27)</option><option value="mw28">MWFRS – Envelope (Ch. 28)</option><option value="cc">Components &amp; cladding (Ch. 30)</option></select></label>
+    <label><span>Load set</span><select id="vSet"><option value="mw27">MWFRS – Directional (Ch. 27)</option><option value="cc">Components &amp; cladding (Ch. 30)</option></select></label>
     <label><span>Hazard</span><select id="vHaz"><option value="W">Wind</option><option value="T">Tornado</option></select></label>
     <label id="lDir"><span>Wind direction</span><select id="vDir"></select></label>
     <label id="lPi"><span>Internal pressure</span><select id="vPi"><option value="0">+GCpi (toward inside surfaces)</option><option value="1">−GCpi (away)</option></select></label>
     <label id="lRc"><span>Roof C<sub>p</sub> value</span><select id="vRc"><option value="1">1st (most negative)</option><option value="2">2nd (less negative / positive)</option></select></label>
-    <label id="lLc"><span>Ch. 28 load case</span><select id="vLc"><option value="LC1">Load Case 1 (transverse)</option><option value="LC2">Load Case 2 (longitudinal)</option></select></label>
     <label id="lSign"><span>C&amp;C pressure</span><select id="vSign"><option value="neg">Max negative (suction)</option><option value="pos">Max positive</option></select></label>
     <label><span>Show</span><select id="vShow"><option value="ext">Extruded load contours + values</option><option value="extonly">Extruded load contours</option><option value="all">Colour map + arrows + values</option><option value="vals">Colour map + values</option><option value="none">Colour map only</option></select></label>
   </div>
@@ -168,18 +171,15 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
     <div class="hint">drag to rotate · wheel / pinch to zoom · drag the bottom-right corner to resize</div>
   </div>
   <div class="tiles" id="keyTiles"></div>
-  <div class="card" style="margin-bottom:16px"><h4>How wind and tornado load this building</h4><div class="sub" id="flowSub"></div>
-    <div class="vbar"><label><span>Concept</span><select id="flowMode"><option value="W">Straight-line wind: boundary-layer profile, separation and suction</option><option value="T">Tornado: vortex, updraft and atmospheric pressure change</option></select></label></div>
-    <div class="fitbox"><svg id="svgFlow" role="img" aria-label="Wind flow concept diagram"></svg></div></div>
   <div class="grid2">
     <div class="card"><h4 id="secTitle">Section with applied pressures</h4><div class="sub" id="secSub"></div><div class="fitbox"><svg id="svgSec"></svg></div></div>
-    <div class="card"><h4>Plan: C&amp;C zones and edge distance a</h4><div class="sub" id="planSub"></div><div class="fitbox"><svg id="svgPlan"></svg></div></div>
+    <div class="card"><h4>Plan: C&amp;C zones and edge distance a</h4><div class="sub" id="planSub"></div><div class="fitbox"><svg id="svgPlan"></svg></div><div id="planLeg"></div></div>
   </div>
 </section>
 
 <section class="tab" id="t-mwfrs">
   <h2>Main wind force resisting system</h2>
-  <p class="lead">Directional Procedure (Ch. 27, Eq. 27.3-1) for all heights, with the tornado version (Eq. 32.15-1) beside every wind value; Envelope Procedure (Ch. 28) for low-rise buildings.</p>
+  <p class="lead">Directional Procedure (Chapter 27) for all building heights, with the tornado value (Chapter 32) beside every wind value.</p>
   <div class="vbar"><label><span>Direction</span><select id="mDir"></select></label></div>
   <div id="mwTables"></div>
   <div class="grid2">
@@ -187,9 +187,6 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
     <div class="card"><h4>Velocity pressure profile: q<sub>z</sub> (wind) and q<sub>zT</sub> (tornado)</h4><div class="sub">Eq. 26.10-1 and Eq. 32.10-1</div><div class="fig"><svg id="svgQ"></svg></div></div>
   </div>
   <div id="lcTables"></div>
-  <h3>Envelope Procedure — Chapter 28 (low-rise)</h3>
-  <div id="ch28Tables"></div>
-  <div class="card" id="gcpfCard"><h4>(GC<sub>pf</sub>) vs roof angle — Fig. 28.3-1, Load Case 1</h4><div class="fig"><svg id="svgGcpf"></svg></div></div>
 </section>
 
 <section class="tab" id="t-cc">
@@ -204,8 +201,8 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
   <h3>Zone figures (ASCE 7-22 layout, drawn from your inputs)</h3>
   <div class="vbar"><label><span>Values shown</span><select id="zfHaz"><option value="W">Wind</option><option value="T">Tornado</option></select></label></div>
   <div class="grid2">
-    <div class="card"><h4 id="zRoofT">Roof zones</h4><div class="sub" id="zRoofS"></div><div class="fitbox"><svg id="svgZRoof"></svg></div></div>
-    <div class="card"><h4 id="zWallT">Wall zones</h4><div class="sub" id="zWallS"></div><div class="fitbox"><svg id="svgZWall"></svg></div></div>
+    <div class="card"><h4 id="zRoofT">Roof zones</h4><div class="sub" id="zRoofS"></div><div class="fitbox"><svg id="svgZRoof"></svg></div><div id="zRoofL"></div></div>
+    <div class="card"><h4 id="zWallT">Wall zones</h4><div class="sub" id="zWallS"></div><div class="fitbox"><svg id="svgZWall"></svg></div><div id="zWallL"></div></div>
     <div class="card" id="zParC" style="grid-column:1/-1"><h4>Parapet load cases — Fig. 30.6-1</h4><div class="sub" id="zParS"></div><div class="fitbox"><svg id="svgZPar"></svg></div></div>
     <div class="card" id="zOhC" style="grid-column:1/-1"><h4>Roof overhang and canopy — Figs. 30.7-1, 30.9-1</h4><div class="sub" id="zOhS"></div><div class="fitbox"><svg id="svgZOh"></svg></div></div>
   </div>
@@ -678,27 +675,6 @@ const ENG = (() => {
       R.ohMW = { W: R.qh * kd * m.G.G * 0.8, T: R.qhT * kdT * m.GT.G * 0.8 };
     }
 
-    /* ---- MWFRS Envelope Procedure, Ch. 28 ---- */
-    if (g.lowRise && I.roof !== 'mono' && g.theta <= 45) {
-      const kh28 = Kz(h, I.exp, I.kzMethod, true), qh28 = 0.00256 * kh28 * kzt_h.Kzt * ke * I.V * I.V;
-      const a28 = aCC(Object.assign({}, I), g).a; // same 'a' definition as Fig 28.3-1
-      const c = gcpf(g.theta);
-      const mk = (tab) => Object.keys(tab).map(k => ({ zone: k, gcpf: tab[k], pPos: qh28 * kd * (tab[k] - gcpi), pNeg: qh28 * kd * (tab[k] + gcpi) }));
-      R.ch28 = { Kh: kh28, qh: qh28, a: a28, twoA: 2 * a28, LC1: mk(c.LC1), LC2: mk(c.LC2) };
-      R.ch28.torsionExempt = (h <= 30);
-      // transverse shear (LC1) from walls 1/1E & 4/4E and roof horizontal components
-      const pz = z => R.ch28.LC1.find(o => o.zone === z).pPos; // internal cancels in shear
-      const Le = Math.min(2 * a28, I.L);
-      const tri = g.rise;
-      const Vt = (pz('1') - pz('4')) * (I.L - Le) * I.he + (pz('1E') - pz('4E')) * Le * I.he + (pz('2') - pz('3')) * (I.L - Le) * tri + (pz('2E') - pz('3E')) * Le * tri;
-      const p2 = z => R.ch28.LC2.find(o => o.zone === z).pPos;
-      const Lw = Math.min(2 * a28, I.W), endA = I.W * I.he + (I.roof === 'gable' ? I.W * g.rise / 2 : 0);
-      const VL = (p2('5') - p2('6')) * endA * ((I.W - Lw) / I.W) + (p2('5E') - p2('6E')) * endA * (Lw / I.W);
-      R.ch28.Vtrans = Vt; R.ch28.Vlong = VL;
-    } else {
-      R.ch28 = null;
-      R.notes.push(`Envelope Procedure (Ch. 28) not applicable: ${!g.lowRise ? 'building is not low-rise (h ≤ 60 ft and h ≤ least horizontal dimension)' : I.roof === 'mono' ? 'monoslope roofs not covered by Fig. 28.3-1 here' : 'θ > 45°'}.`);
-    }
 
     /* ---- C&C, Ch. 30 (wind) & Sec. 32.17 (tornado) ---- */
     const ac = aCC(I, g); R.a = ac;
@@ -980,7 +956,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click
   S.tab = b.dataset.t; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + S.tab));
   try { location.hash = S.tab; } catch (e) { }
-  requestAnimationFrame(() => { redrawCharts(); drawZoneFigs(); drawFlow(); if (S.tab === 'report') renderReport(); });
+  requestAnimationFrame(() => { redrawCharts(); drawZoneFigs();if (S.tab === 'report') renderReport(); });
 }));
 
 function toEngine(i) {
@@ -1067,7 +1043,7 @@ function ccZone(x, y) {
   const dh = Math.min(segDist(x, y, r0, ym, r1, ym), segDist(x, y, 0, 0, r0, ym), segDist(x, y, 0, W, r0, ym), segDist(x, y, L, 0, r1, ym), segDist(x, y, L, W, r1, ym));
   return dh < a ? '2' : '1';
 }
-function vs() { return { set: $('vSet').value, haz: $('vHaz').value, dir: +$('vDir').value || 0, pi: +$('vPi').value, rc: +$('vRc').value, lc: $('vLc').value, sign: $('vSign').value, show: $('vShow').value }; }
+function vs() { return { set: $('vSet').value, haz: $('vHaz').value, dir: +$('vDir').value || 0, pi: +$('vPi').value, rc: +$('vRc').value, sign: $('vSign').value, show: $('vShow').value }; }
 /* value at a point on a surface: surf in S,N,X0,XL,roof,oh,par,can */
 function valueAt(surf, x, y, z, V) {
   const i = S.inp;
@@ -1091,23 +1067,6 @@ function valueAt(surf, x, y, z, V) {
     const v = V.rc === 1 ? (rp.p1 !== null ? rp.p1 : rp.p2) : (rp.p2 !== null ? rp.p2 : rp.p1);
     const cp = V.rc === 1 ? (part.c1 !== null ? part.c1 : part.c2) : (part.c2 !== null ? part.c2 : part.c1);
     return { v, g: `${part.name} (Cp = ${sg(cp)})` };
-  }
-  if (V.set === 'mw28') {
-    if (V.haz === 'T' || !R.ch28) return null;
-    const lc = R.ch28[V.lc], a2 = R.ch28.twoA, P = k => { const o = lc.find(q => q.zone === k); return o ? (V.pi === 0 ? o.pPos : o.pNeg) : null; };
-    const xx = Math.max(0, Math.min(i.L, x)), yy = Math.max(0, Math.min(i.W, y));
-    if (surf === 'par' || surf === 'can') return null;
-    if (V.lc === 'LC1') {
-      const E = xx < a2 ? 'E' : '';
-      if (surf === 'S') return { v: P('1' + E), g: 'Zone 1' + E }; if (surf === 'N') return { v: P('4' + E), g: 'Zone 4' + E };
-      if (surf === 'X0' || surf === 'XL') return null;
-      const z = yy < i.W / 2 ? '2' : '3'; return { v: P(z + E), g: 'Zone ' + z + E };
-    } else {
-      const E = yy < a2 ? 'E' : '', E2 = xx < a2 ? 'E' : '';
-      if (surf === 'X0') return { v: P('5' + E), g: 'Zone 5' + E }; if (surf === 'XL') return { v: P('6' + E), g: 'Zone 6' + E };
-      if (surf === 'S') return { v: P('1' + E2), g: 'Zone 1' + E2 }; if (surf === 'N') return { v: P('4' + E2), g: 'Zone 4' + E2 };
-      const z = yy < i.W / 2 ? '2' : '3'; return { v: P(z + E2), g: 'Zone ' + z + E2 };
-    }
   }
   // C&C
   const H = V.haz, sgn = V.sign;
@@ -1269,15 +1228,13 @@ function draw3D(svgEl) {
   // wind / tornado direction
   let wo = '';
   if (V.set !== 'cc') {
-    const id = V.set === 'mw27' ? R.mw[Math.min(V.dir, R.mw.length - 1)].d.id : (V.lc === 'LC1' ? 'N' : 'P');
+    const id = R.mw[Math.min(V.dir, R.mw.length - 1)].d.id;
     const st = id === 'N' ? [L / 2, -W * 0.95, he * 0.6] : id === 'Nr' ? [L / 2, W * 1.95, he * 0.6] : [-L * 0.62, W / 2, he * 0.6];
     const en = id === 'N' ? [L / 2, -W * (extr ? 0.55 : 0.38), he * 0.6] : id === 'Nr' ? [L / 2, W * (extr ? 1.55 : 1.38), he * 0.6] : [-L * (extr ? 0.3 : 0.18), W / 2, he * 0.6];
     const A = P2(st), B = P2(en), ang = Math.atan2(B[1] - A[1], B[0] - A[0]), col = V.haz === 'T' ? 'var(--tor)' : 'var(--wind)';
     wo = `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" style="stroke:${col}" stroke-width="5" stroke-linecap="round"/><polygon points="${B[0]},${B[1]} ${B[0] - 16 * Math.cos(ang - 0.45)},${B[1] - 16 * Math.sin(ang - 0.45)} ${B[0] - 16 * Math.cos(ang + 0.45)},${B[1] - 16 * Math.sin(ang + 0.45)}" style="fill:${col}"/><text x="${A[0]}" y="${A[1] - 10}" text-anchor="middle" font-weight="700" font-size="13" style="fill:${col};paint-order:stroke;stroke:var(--bg);stroke-width:3px">${V.haz === 'T' ? 'Tornado' : 'Wind'}</text>`;
   }
-  let msg = '';
-  if (V.set === 'mw28' && V.haz === 'T') msg = 'Chapter 28 is excluded for tornado loads (Sec. 32.1.2) — select Chapter 27.';
-  else if (V.set === 'mw28' && !R.ch28) msg = 'Chapter 28 does not apply to this building (see MWFRS tab).';
+  const msg = '';
   if (msg) o += `<text x="${Wd / 2}" y="28" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--tor)">${esc(msg)}</text>`;
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = `<g class="g3">${o + blk + ao + wo + lo}</g>`; richify(svg);
   try { // centre the drawing in the free area of the viewport (no empty band above/below the model)
@@ -1299,11 +1256,11 @@ function draw3D(svgEl) {
   el.addEventListener('wheel', e => { e.preventDefault(); S.view.zoom = Math.max(0.4, Math.min(4, S.view.zoom * (e.deltaY < 0 ? 1.1 : 0.9))); draw3D(); }, { passive: false });
   new ResizeObserver(() => draw3D()).observe(el);
 }
-['vSet', 'vHaz', 'vDir', 'vPi', 'vRc', 'vLc', 'vSign', 'vShow'].forEach(id => $(id).addEventListener('change', () => { syncViewBar(); draw3D(); drawSection(); drawPlan(); }));
+['vSet', 'vHaz', 'vDir', 'vPi', 'vRc', 'vSign', 'vShow'].forEach(id => $(id).addEventListener('change', () => { syncViewBar(); draw3D(); drawSection(); drawPlan(); }));
 function syncViewBar() {
   const V = vs();
   $('lDir').style.display = V.set === 'mw27' ? '' : 'none'; $('lRc').style.display = V.set === 'mw27' ? '' : 'none';
-  $('lPi').style.display = V.set === 'cc' ? 'none' : ''; $('lLc').style.display = V.set === 'mw28' ? '' : 'none'; $('lSign').style.display = V.set === 'cc' ? '' : 'none';
+  $('lPi').style.display = V.set === 'cc' ? 'none' : ''; $('lSign').style.display = V.set === 'cc' ? '' : 'none';
   const T = V.haz === 'T';
   $('vPi').options[0].text = `Positive internal (${T ? sg(R.par.gcpiT[0]) : '+' + nf(R.par.gcpi, 2)})`; $('vPi').options[1].text = `Negative internal (${T ? sg(R.par.gcpiT[1]) : '−' + nf(R.par.gcpi, 2)})`;
 }
@@ -1313,10 +1270,10 @@ function drawSection(svgEl) {
   const svg = svgEl || $('svgSec'); const [Wd, Hd] = figDims(svg, 0.6); if (!R || Wd < 30) return;
   const V0 = vs(); const V = Object.assign({}, V0, { set: 'mw27' }); const i = S.inp;
   const m = R.mw[Math.min(V.dir, R.mw.length - 1)], id = m.d.id, s = m[V.haz], c = s.cases[Math.min(V.pi, s.cases.length - 1)];
-  $('secTitle').textContent = `Section — MWFRS Ch. 27, ${V.haz === 'T' ? 'tornado' : 'wind'}, ${m.d.name}`;
-  $('secSub').textContent = `Net design pressures p (${un('P')}) incl. internal ${V.haz === 'T' ? 'GCpiT = ' + sg(s.piList[V.pi]) : 'GCpi = ' + sg(s.piList[V.pi])} (q_i·GCpi = ${fp(c.ipR)}). Arrow length ∝ |p|.`;
+  $('secTitle').textContent = `MWFRS section — ${m.d.name}`;
+  $('secSub').textContent = `${V.haz === 'T' ? 'Tornado' : 'Wind'} net design pressures (${un('P')}), including internal pressure ${V.haz === 'T' ? 'GCpiT' : 'GCpi'} = ${sg(s.piList[V.pi])}. Arrow length is proportional to the pressure.`;
   const span = id === 'P' ? i.L : i.W, Ztop = R.geom.ridge + (i.hp || 0);
-  const pad = { l: 96, r: 96, t: 50, b: 34 }; const sc = Math.min((Wd - pad.l - pad.r) / span, (Hd - pad.t - pad.b) / (Ztop * 1.05));
+  const pad = { l: 132, r: 96, t: 56, b: 52 }; const sc = Math.min((Wd - pad.l - pad.r) / span, (Hd - pad.t - pad.b) / (Ztop * 1.05));
   const ox = pad.l + ((Wd - pad.l - pad.r) - span * sc) / 2, oy = Hd - pad.b;
   const X = sv => ox + sv * sc, Y = z => oy - z * sc;
   const pt = sv => id === 'P' ? [sv, i.W / 2] : id === 'Nr' ? [i.L / 2, i.W - sv] : [i.L / 2, sv];
@@ -1338,21 +1295,28 @@ function drawSection(svgEl) {
     items.push({ kind: 'roof', s: sv, z: top(sv), nx: -tz / tl, nz: tx / tl, v: r.v, g: r.g, lab: r.g !== lastG }); lastG = r.g;
   }
   const vmax = Math.max(...items.map(t => Math.abs(t.v))) || 1, AL = Math.min(70, Math.max(34, span * sc * 0.16));
-  const tags = [];
+  let wwMaxLen = 0, lwMaxLen = 0, roofTop = Infinity; const roofPos = [];
   items.forEach(t => {
     const len = AL * (0.2 + 0.8 * Math.abs(t.v) / vmax), col = t.v > 0 ? '#c1121f' : '#0b4f8a';
     let px = X(t.s), py = Y(t.z), dx, dy;
     if (t.kind === 'L') { dx = -1; dy = 0; } else if (t.kind === 'R') { dx = 1; dy = 0; } else { dx = t.nx; dy = -t.nz; }
     const ox2 = px + dx * len, oy2 = py + dy * len;
     o += t.v > 0 ? arrowSVG(ox2, oy2, px, py, col) : arrowSVG(px, py, ox2, oy2, col);
-    if (t.lab) tags.push({ x: ox2 + dx * 6, y: oy2 + dy * 6 - (t.kind === 'roof' ? 4 : 0), a: t.kind === 'L' ? 'end' : t.kind === 'R' ? 'start' : 'middle', txt: fp(t.v) });
+    if (t.kind === 'L') wwMaxLen = Math.max(wwMaxLen, len); else if (t.kind === 'R') lwMaxLen = Math.max(lwMaxLen, len);
+    else { roofTop = Math.min(roofTop, py, oy2); roofPos.push({ x: px, v: t.v }); }
   });
-  const used = [];
-  tags.forEach(t => { let y = t.y; for (let k = 0; k < 6 && used.some(u => Math.abs(u[0] - t.x) < 60 && Math.abs(u[1] - y) < 14); k++) y -= 15; used.push([t.x, y]); o += `<text x="${t.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${t.a}" font-size="12" font-weight="700" style="fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${t.txt}</text>`; });
-  // internal pressure arrows (dashed)
+  // one label per pressure group, all on aligned rows
+  const LBL = (x, y, txt, a) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="12.5" font-weight="700" style="fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${txt}</text>`;
+  const wwV = items.filter(t => t.kind === 'L').map(t => t.v), wLo = Math.min(...wwV), wHi = Math.max(...wwV);
+  o += LBL(X(0) - wwMaxLen - 10, Y(zl / 2) + 4, fp(wLo) === fp(wHi) ? fp(wLo) : `${fp(wLo)} to ${fp(wHi)}`, 'end');
+  o += LBL(X(span) + lwMaxLen + 10, Y(zr / 2) + 4, fp(c.lw), 'start');
+  const groups = []; roofPos.forEach(r => { const g = groups[groups.length - 1]; if (g && fp(g.v) === fp(r.v)) g.x1 = r.x; else groups.push({ v: r.v, x0: r.x, x1: r.x }); });
+  let lastX = -1e9, row2 = false;
+  groups.forEach(g => { const x = (g.x0 + g.x1) / 2; row2 = (x - lastX < 56) ? !row2 : false; lastX = x; o += LBL(x, roofTop - 10 - (row2 ? 15 : 0), fp(g.v), 'middle'); });
+  // internal pressure
   const ipc = c.ipR, icol = ipc > 0 ? '#c1121f' : '#0b4f8a';
   const ix = X(span / 2), iy = Y(Math.min(zl, zr) * 0.45);
-  o += `<text x="${ix}" y="${iy + 34}" text-anchor="middle" font-size="12" style="fill:var(--mute)">internal: −q_i·GCpi ${fp(-ipc)} on every inner face</text>`;
+  o += `<text x="${X(span / 2)}" y="${oy + 40}" text-anchor="middle" font-size="12" style="fill:var(--mute)">Internal pressure ${fp(-ipc)} on every inside face (arrows inside the section)</text>`;
   [[-1, 0], [1, 0], [0, -1]].forEach(([dx, dy]) => { const L1 = 26; const a = [ix + dx * 6, iy + dy * 6], b = [ix + dx * (6 + L1), iy + dy * (6 + L1)]; o += ipc > 0 ? arrowSVG(a[0], a[1], b[0], b[1], icol, 1.6) : arrowSVG(b[0], b[1], a[0], a[1], icol, 1.6); });
   // wind
   const wcol = V.haz === 'T' ? 'var(--tor)' : 'var(--wind)';
@@ -1376,26 +1340,22 @@ function drawPlan(svgEl) {
   o += `<rect x="${X(0)}" y="${Y(i.W)}" width="${i.L * sc}" height="${i.W * sc}" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/>`;
   if (i.roof === 'gable') o += `<line x1="${X(0)}" x2="${X(i.L)}" y1="${Y(i.W / 2)}" y2="${Y(i.W / 2)}" style="stroke:var(--ink)" stroke-dasharray="6 4"/>`;
   if (i.roof === 'hip') { const r0 = Math.min(i.W / 2, i.L / 2), r1 = Math.max(i.L - i.W / 2, i.L / 2); o += [[0, 0, r0, i.W / 2], [0, i.W, r0, i.W / 2], [i.L, 0, r1, i.W / 2], [i.L, i.W, r1, i.W / 2], [r0, i.W / 2, r1, i.W / 2]].map(s => `<line x1="${X(s[0])}" y1="${Y(s[1])}" x2="${X(s[2])}" y2="${Y(s[3])}" style="stroke:var(--ink)" stroke-dasharray="6 4"/>`).join(''); }
-  if (i.roof === 'mono') o += `<text x="${X(i.L / 2)}" y="${Y(i.W) - 6}" text-anchor="middle" font-size="12" style="fill:var(--mute)">high eave</text><text x="${X(i.L / 2)}" y="${Y(0) + 15}" text-anchor="middle" font-size="12" style="fill:var(--mute)">low eave</text>`;
+  if (i.roof === 'mono') o += `<text x="${X(i.L / 2)}" y="${Y(i.W) - 6}" text-anchor="middle" font-size="12" style="fill:var(--mute)">High eave</text><text x="${X(i.L / 2)}" y="${Y(0) + 15}" text-anchor="middle" font-size="12" style="fill:var(--mute)">Low eave</text>`;
   // zone boundaries
   const zAt = (p, q) => (p < 0 || q < 0 || p >= nx || q >= ny) ? null : cellsP[p * ny + q][3];
   const cw = i.L / nx * sc, chh = i.W / ny * sc;
   cellsP.forEach(([p, q, , zn]) => { const x = X(i.L * p / nx), y = Y(i.W * (q + 1) / ny);
     if (p + 1 < nx && zAt(p + 1, q) !== zn) o += `<line x1="${(x + cw).toFixed(1)}" x2="${(x + cw).toFixed(1)}" y1="${y.toFixed(1)}" y2="${(y + chh).toFixed(1)}" style="stroke:var(--ink)" stroke-opacity=".7"/>`;
     if (q + 1 < ny && zAt(p, q + 1) !== zn) o += `<line x1="${x.toFixed(1)}" x2="${(x + cw).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:var(--ink)" stroke-opacity=".7"/>`; });
-  // zone labels at the most interior cells
-  const used = [];
-  const score = (p, q, zn) => { let n = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (zAt(p + a, q + b) === zn) n++; return n; };
-  const byZ = {}; cellsP.forEach(c => (byZ[c[3]] = byZ[c[3]] || []).push(c));
-  Object.entries(byZ).forEach(([zn, arr]) => {
-    const sc2 = arr.map(c => [score(c[0], c[1], zn), c]).sort((a, b) => b[0] - a[0]);
-    let n = 0; for (const [, c] of sc2) { if (n >= 2) break; const tx = X(c[4]), ty = Y(c[5]); if (used.some(u => Math.hypot(u[0] - tx, u[1] - ty) < 70)) continue; used.push([tx, ty]); n++;
-      const r = R.cc.rows.find(rr => rr.grp === 'Roof' && rr.zone === zn); const v = r ? r[V.haz][V.sign] : null;
-      o += `<text x="${tx}" y="${ty + 4}" text-anchor="middle" font-size="12" font-weight="800" style="fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${esc(zn)}${v !== null && n === 1 ? ' ' + fp(v) : ''}</text>`; }
-  });
+  // one label per zone; values go in the table below the plan
+  const roofRows = R.cc.rows.filter(rr => rr.grp === 'Roof');
+  o += zoneLabelsSVG(zAt, nx, ny, p => X(i.L * (p + .5) / nx), q => Y(i.W * (q + .5) / ny), roofRows.map(r => r.zone).filter(z => cellsP.some(c => c[3] === z)));
   // wall zone 5 marks
   o += [[0, 0], [i.L, 0], [0, i.W], [i.L, i.W]].map(([x, y]) => `<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x + (x ? -a : a))}" y2="${Y(y)}" stroke="#b45309" stroke-width="4"/><line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y + (y ? -a : a))}" stroke="#b45309" stroke-width="4"/>`).join('');
-  o += `<text x="${X(0)}" y="${Y(0) + 30}" font-size="12" style="fill:var(--tor)">▬ wall Zone 5 (within a of corners)</text>`;
+  const hzN = V.haz === 'T' ? 'Tornado' : 'Wind', sN = V.sign === 'neg' ? 'suction' : 'pressure';
+  if (!svgEl) $('planLeg').innerHTML = `<table class="zleg"><thead><tr><th class="l" colspan="2">Roof zone</th><th>${hzN} ${sN} p (${un('P')})</th></tr></thead><tbody>` +
+    roofRows.filter(r => cellsP.some(c => c[3] === r.zone)).sort(byZone).map(r => `<tr><td class="sw"><i style="background:${pcolor(r[V.haz][V.sign], vmax)}"></i></td><td class="l">Zone ${esc(r.zone)}</td><td class="${r[V.haz][V.sign] < 0 ? 'neg' : 'pos'}">${fp(r[V.haz][V.sign])}</td></tr>`).join('') +
+    `</tbody></table><p class="small zlnote"><span style="color:#b45309;font-weight:700">Orange corner marks:</span> wall Zone 5, within a = ${fu('L', a)} of each corner.</p>`;
   o += `<text x="${X(i.L / 2)}" y="${Y(i.W) - 22}" text-anchor="middle" font-size="12" style="fill:var(--mute)">L = ${fu('L', i.L)}</text><text transform="translate(${X(i.L) + 18} ${Y(i.W / 2)}) rotate(90)" text-anchor="middle" font-size="12" style="fill:var(--mute)">W = ${fu('L', i.W)}</text>`;
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = o; richify(svg); richify(svg.closest('.card')); fitSvg(svg);
 }
@@ -1424,7 +1384,7 @@ function run() {
   renderTiles(); draw3D(); drawSection(); drawPlan();
   renderMWFRS(); renderCC(); renderTornado(); renderCompare(); renderCalc(); renderRefs();
   renderParCalc(); renderAreaTables(); renderChips(); renderFooter(); renderAuthors();
-  drawZoneFigs(); drawFlow(); if (S.tab === 'report') renderReport();
+  drawZoneFigs();if (S.tab === 'report') renderReport();
   richify(document.querySelector('main')); richify($('inputs'));
   requestAnimationFrame(() => charts.forEach(redrawOne));
 }
@@ -1434,12 +1394,15 @@ function renderTiles() {
   const upW = Math.max(...R.mw.map(x => Math.max(...x.W.cases.map(c => c.upliftMax)))), upT = Math.max(...R.mw.map(x => Math.max(...x.T.cases.map(c => c.upliftMax))));
   const wW = worst('W'), wT = worst('T');
   const govT = Math.abs(wT) > Math.abs(wW) || m.T.F.shear > m.W.F.shear || upT > upW;
+  // every tile: title, then a Wind row and a Tornado row in the same type size
+  const tile = (title, wl, wv, tl, tv) => `<div class="tile kv2"><span class="tt">${title}</span>
+    <div class="tv"><span>${wl}</span><b class="w">${wv}</b></div><div class="tv"><span>${tl}</span><b class="t">${tv}</b></div></div>`;
   $('keyTiles').innerHTML = [
-    `<div class="tile"><span>Velocity pressure q<sub>h</sub></span><b class="w">${fu('P', R.qh)}</b><span>tornado q<sub>hT</sub> <b class="t" style="display:inline;font-size:15px">${fu('P', R.qhT)}</b></span></div>`,
-    `<div class="tile"><span>MWFRS base shear, ${esc(m.d.name.toLowerCase())}</span><b class="w">${fu('F', m.W.F.shear)}</b><span>tornado <b class="t" style="display:inline;font-size:15px">${fu('F', m.T.F.shear)}</b></span></div>`,
-    `<div class="tile"><span>MWFRS net roof uplift (max)</span><b class="w">${fu('F', upW)}</b><span>tornado <b class="t" style="display:inline;font-size:15px">${fu('F', upT)}</b></span></div>`,
-    `<div class="tile"><span>Worst C&amp;C roof suction, A = ${fu('A', S.inp.A)}</span><b class="w">${fu('P', wW)}</b><span>tornado <b class="t" style="display:inline;font-size:15px">${fu('P', wT)}</b></span></div>`,
-    `<div class="tile key"><span>Tornado design</span><b>${R.tor.required ? 'Required' : 'Not required'}</b><span>${R.tor.required ? (govT ? 'tornado governs at least one effect' : 'wind governs all effects shown') : 'Sec. 32.1.1 / 32.5.2'}</span></div>`
+    tile('Velocity pressure at h', 'Wind q<sub>h</sub>', fu('P', R.qh), 'Tornado q<sub>hT</sub>', fu('P', R.qhT)),
+    tile(`MWFRS base shear — ${esc(m.d.name)}`, 'Wind', fu('F', m.W.F.shear), 'Tornado', fu('F', m.T.F.shear)),
+    tile('MWFRS net roof uplift (maximum)', 'Wind', fu('F', upW), 'Tornado', fu('F', upT)),
+    tile(`Worst C&amp;C roof suction (A = ${fu('A', S.inp.A)})`, 'Wind', fu('P', wW), 'Tornado', fu('P', wT)),
+    `<div class="tile key kv2"><span class="tt">Tornado design</span><b class="big">${R.tor.required ? 'Required' : 'Not required'}</b><span>${R.tor.required ? (govT ? 'Tornado governs at least one effect' : 'Wind governs all effects shown') : 'Sec. 32.1.1 / 32.5.2'}</span></div>`
   ].join('');
 }
 function wwAt(m, kind, z, ci) { const s = m[kind], c = s.cases[ci]; const q = kind === 'W' ? R.qz(z) : R.qzT(z); return q * s.KD * s.G * 0.8 - c.ipW; }
@@ -1492,16 +1455,6 @@ function renderMWFRS() {
   const qmax = Math.max(...qp.map(p => p[0]), ...qt.map(p => p[0])) * 1.1;
   chart('svgQ', { xmin: 0, xmax: qmax, ymin: 0, ymax: cv('L', zmax), xlabel: `Velocity pressure (${un('P')})`, ylabel: `Height z (${un('L')})`, series: [{ name: 'q_z wind', color: 'var(--wind)', pts: qp.map(p => [p[0], cv('L', p[1])]) }, { name: 'q_zT tornado', color: 'var(--tor)', pts: qt.map(p => [p[0], cv('L', p[1])]) }],
     markers: [{ x: cv('P', R.qh), y: cv('L', R.geom.h), color: '#0f766e', label: `q_h ${f('P', R.qh)}` }, { x: cv('P', R.qhT), y: cv('L', R.geom.h), color: '#b45309', label: `q_hT ${f('P', R.qhT)}` }], xfmt: v => nf(v, SI() ? 2 : 0), yfmt: v => nf(v, 0) });
-  // ch28
-  if (R.ch28) {
-    const c = R.ch28; const z1 = c.LC1.map(o => `<tr><td>${o.zone}</td><td>${sg(o.gcpf)}</td>${tdp(o.pPos)}${tdp(o.pNeg)}</tr>`), z2 = c.LC2.map(o => `<tr><td>${o.zone}</td><td>${sg(o.gcpf)}</td>${tdp(o.pPos)}${tdp(o.pNeg)}</tr>`);
-    $('ch28Tables').innerHTML = `<p class="small">p = q<sub>h</sub>K<sub>d</sub>[(GC<sub>pf</sub>) − (GC<sub>pi</sub>)] (Eq. 28.3-1). q<sub>h</sub> = ${fu('P', c.qh)} with K<sub>h</sub> = ${nf(c.Kh, 3)}${i.exp === 'B' && R.geom.h < 30 ? ' (0.70 minimum for Exposure B in Ch. 28)' : ''}; end-zone width 2a = ${fu('L', c.twoA)}. Torsional load cases (Fig. 28.3-1 continued) ${c.torsionExempt ? 'need not be designed for (one-story, h ≤ 30 ft; Sec. 28.3.2 exception 1)' : 'apply: 25% of the basic pressures in zones 1–6 per Fig. 28.3-1 continued'}. Not permitted for tornado (Sec. 32.1.2).</p>
-    <div class="grid2"><div>${tbl(['LC 1 zone', 'GC<sub>pf</sub>', 'p, +GCpi', 'p, −GCpi'], z1)}</div><div>${tbl(['LC 2 zone', 'GC<sub>pf</sub>', 'p, +GCpi', 'p, −GCpi'], z2)}</div></div>
-    <p class="small">Transverse base shear (LC 1, zones 1/1E, 4/4E + roof): <b>${fu('F', c.Vtrans)}</b> · longitudinal (LC 2, zones 5/5E, 6/6E): <b>${fu('F', c.Vlong)}</b>. Compare with Ch. 27: ${fu('F', R.mw[0].W.F.shear)} / ${fu('F', R.mw[R.mw.length - 1].W.F.shear)}.</p>`;
-    $('gcpfCard').style.display = '';
-    const ser = ['1', '2', '3', '4', '1E', '2E', '3E', '4E'].map((z, j) => ({ name: z, color: ZC[j % ZC.length], dash: z.includes('E') ? '6 3' : null, pts: ENG.GCPF_TH.map((t, q) => [t, ENG.GCPF1[z][q]]) }));
-    chart('svgGcpf', { xmin: 0, xmax: 90, ymin: -1.2, ymax: 1.0, xlabel: 'Roof angle θ (degrees)', ylabel: '(GCpf)', series: ser, vlines: [{ x: R.geom.theta, color: 'var(--acc)', label: `θ = ${nf(R.geom.theta, 1)}°` }], markers: ['2', '2E'].map((z, j) => ({ x: R.geom.theta, y: c.LC1.find(o => o.zone === z).gcpf, color: ZC[j ? 5 : 1], label: `${z}: ${sg(c.LC1.find(o => o.zone === z).gcpf)}` })), yfmt: v => nf(v, 1) });
-  } else { $('ch28Tables').innerHTML = `<div class="note">${esc(R.notes.find(n => n.startsWith('Envelope')) || 'Not applicable.')}</div>`; $('gcpfCard').style.display = 'none'; }
 }
 $('mDir').addEventListener('change', renderMWFRS);
 function renderCC() {
@@ -1601,7 +1554,7 @@ function renderCompare() {
     ['Exposure coefficient at h', `K_h = ${nf(R.Kh, 3)} (Exp. ${i.exp})`, `K_hTor = ${nf(R.KhT, 3)}`, 'Table 26.10-1 / 32.10-1'], ['Topographic factor at h', nf(R.Kzt_h.Kzt, 3), 'n/a', 'Sec. 26.8 / 32.8'], ['Ground elevation K_e', nf(R.par.ke, 4), nf(R.par.ke, 4), 'Table 26.9-1'],
     ['Velocity pressure q_h', fu('P', R.qh), fu('P', R.qhT), 'Eq. 26.10-1 / 32.10-1'], ['Gust-effect factor', m0.G.fixed ? '0.85' : nf(m0.G.G, 3), m0.GT.fixed ? '0.85' : nf(m0.GT.G, 3), 'Sec. 26.11 / 32.11'],
     ['Internal pressure coefficient', `±${nf(R.par.gcpi, 2)}`, `${sg(R.par.gcpiT[0])} / ${sg(R.par.gcpiT[1])}`, 'Table 26.13-1 / 32.13-1'], ['Vertical-wind factor K_vT', '—', 'MWFRS 1.1; C&C 1.05–1.3 (roof suction)', 'Table 32.14-1'],
-    ['Internal pressure multiplied by K_d?', 'yes (q_i K_d GCpi)', 'no (q_i GCpiT)', 'Eq. 27.3-1 / 32.15-1'], ['Chapter 28 envelope permitted', R.ch28 ? 'yes' : 'not applicable', 'no', 'Sec. 32.1.2'], ['Appendix D load-case exception', 'permitted', 'not permitted', 'Sec. 32.15.5']];
+    ['Internal pressure multiplied by K_d?', 'yes (q_i K_d GCpi)', 'no (q_i GCpiT)', 'Eq. 27.3-1 / 32.15-1'], ['Appendix D load-case exception', 'permitted', 'not permitted', 'Sec. 32.15.5']];
   let h = `<h3>Design parameters</h3>` + tbl(['Parameter', '<span class="w">Wind</span>', '<span class="t">Tornado</span>', 'Reference'], par.map(p => `<tr><td>${p[0]}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td class="l small">${p[3]}</td></tr>`));
   // effective coefficient products
   const rr = R.cc.rows.filter(r => r.grp !== 'Overhang');
@@ -1674,9 +1627,6 @@ function renderCalc() {
       ['Base shear', 'V', 'Σ (windward + leeward + roof horizontal), ≥ walls only', fu('F', W.F.shear), 'Fig. 27.3-1 Note 6'], ['Net roof uplift (max)', '', 'Σ p × plan area, incl. internal', fu('F', Math.max(...W.cases.map(c => c.upliftMax))), '']];
     sec('mw' + k, `MWFRS wind — ${m.d.name}`, 'Fig. 27.3-1, Eq. 27.3-1', rows, `Pressures in ${un('P')}, shown as +GC_pi / −GC_pi.${m.rz && m.rz.Rf < 1 ? ` Area reduction on −1.3: factor ${nf(m.rz.Rf, 3)}.` : ''}`);
   });
-  if (R.ch28) sec('ch28', 'MWFRS envelope (low-rise)', 'Fig. 28.3-1, Eq. 28.3-1', [['Velocity pressure (Ch. 28)', 'q_h', `K_h = ${nf(R.ch28.Kh, 3)}`, fu('P', R.ch28.qh), ''],
-    ...R.ch28.LC1.map(o => [`Load Case 1 — Zone ${o.zone}`, 'GC_pf', `q_h K_d (GC_pf ∓ GC_pi), GC_pf = ${sg(o.gcpf, 3)}`, `${fp(o.pPos)} / ${fp(o.pNeg)}`, '']),
-    ['Transverse base shear', 'V', 'zones 1/1E, 4/4E + roof', fu('F', R.ch28.Vtrans), ''], ['Longitudinal base shear', 'V', 'zones 5/5E, 6/6E', fu('F', R.ch28.Vlong), '']]);
   // C&C wind
   sec('cc', 'Components and cladding — wind', g.h <= 60 ? 'Sec. 30.3, Eq. 30.3-1' : 'Sec. 30.4, Eq. 30.4-1', [['Edge distance', 'a', R.a.rule, Lq(R.a.a), ''], ['Effective wind area', 'A', 'input', fu('A', i.A), ''], ['Roof chart', '', ENG.figTitle(R.fig), '', ''],
     ...R.cc.rows.map(r => [`${r.grp} Zone ${r.zone}`, 'p', `${Pv(R.qh)} × 0.85 × (${sg(r.gNeg, 3)} − ${nf(r.grp === 'Overhang' && !i.ohGcpi ? 0 : R.par.gcpi, 2)})${r.gPos !== null ? `; (${sg(r.gPos, 3)} + ${nf(R.par.gcpi, 2)})` : ''}`, `${fp(r.W.neg)}${r.W.minNeg ? '*' : ''}${r.W.pos !== null ? ' / ' + fp(r.W.pos) + (r.W.minPos ? '*' : '') : ''}`, ''])],
@@ -1713,15 +1663,14 @@ function renderRefs() {
   REFS_HTML = `<h3>Clauses implemented</h3><ul class="refs">
 <li><b>Ch. 26</b> — Kz Table 26.10-1 (table or Note 1 formula, Table 26.11-1 constants α, z<sub>g</sub>); Kzt Fig. 26.8-1 (Eq. K<sub>zt</sub> = (1+K<sub>1</sub>K<sub>2</sub>K<sub>3</sub>)², evaluated at each height); Ke Table 26.9-1; q<sub>z</sub> Eq. 26.10-1 (no K<sub>d</sub>); G Eqs. 26.11-6 to 26.11-12; K<sub>d</sub> = 0.85 Table 26.6-1; (GC<sub>pi</sub>) Table 26.13-1 with R<sub>i</sub> Sec. 26.13.1.</li>
 <li><b>Ch. 27</b> — Eq. 27.3-1; Fig. 27.3-1 wall and roof C<sub>p</sub> with interpolation per Notes 2–3 and area reduction factor; overhang Sec. 27.3.3; parapets Eq. 27.3-3; load cases Fig. 27.3-8; minimum loads Sec. 27.1.5.</li>
-<li><b>Ch. 28</b> — Eq. 28.3-1, Fig. 28.3-1 load cases 1 and 2; K<sub>z</sub> = 0.70 minimum for Exposure B; torsion exception Sec. 28.3.2.</li>
 <li><b>Ch. 30</b> — Eq. 30.3-1, 30.4-1, 30.6-1, 30.7-1, 30.9-1; Figs. 30.3-1, 30.3-2A–G, 30.3-5A/B, 30.4-1, 30.6-1, 30.7-1, 30.9-1A/B, 30.9-2B; parapet Zone 3 → Zone 2 rule (Fig. 30.3-2A Note 5, Fig. 30.4-1 Note 7).</li>
 <li><b>Ch. 32</b> — Applicability Sec. 32.1.1, 32.5.2, Fig. 32.1-2; effective plan area Sec. 32.5.4; K<sub>dT</sub> Table 32.6-1; K<sub>zTor</sub> Table 32.10-1; q<sub>zT</sub> Eq. 32.10-1; G<sub>T</sub> Sec. 32.11; (GC<sub>piT</sub>) Table 32.13-1; K<sub>vT</sub> Table 32.14-1; Eqs. 32.15-1, 32.15-3, 32.17-1, -2, -4, -5, -6; load cases Sec. 32.15.5.</li></ul>
 ${notes ? `<h3>Notes for the current inputs</h3><ul class="refs">${notes}</ul>` : ''}
-<h3>Not covered</h3><ul class="refs"><li>Open buildings with free roofs (Figs. 27.3-4 to 27.3-7, 30.5-x), arched roofs and domes, stepped/multispan/sawtooth roofs, rooftop equipment, solar panels, signs, chimneys, tanks and other structures (Ch. 29), wind tunnel procedure (Ch. 31), and torsional pattern loads drawn for Ch. 28.</li>
+<h3>Not covered</h3><ul class="refs"><li>Open buildings with free roofs (Figs. 27.3-4 to 27.3-7, 30.5-x), arched roofs and domes, stepped/multispan/sawtooth roofs, rooftop equipment, solar panels, signs, chimneys, tanks and other structures (Ch. 29), wind tunnel procedure (Ch. 31), and the Envelope Procedure (Ch. 28). MWFRS loads use the Directional Procedure (Ch. 27) only.</li>
 <li>Wind speed and tornado speed are inputs: read V from Fig. 26.5-1 and V<sub>T</sub> from Figs. 32.5-1/-2 (or the ASCE Hazard Tool) for your site.</li></ul>
 <p class="small">Results are a design aid. Verify against the governing edition and local amendments before use; the engineer of record is responsible for the design.</p>`;
   $('refsBody').innerHTML = REFS_HTML + `<h3>Terms and conditions</h3><ol>${TERMS.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h3>Disclaimer</h3><p>${esc(DISCLAIMER)}</p>
-  <h3>Developers</h3><ul class="refs">${DEVS.map(d => `<li><b>${d[0]}</b> — ${d[1]} · <a href="mailto:${d[2]}">${d[2]}</a></li>`).join('')}</ul>`;
+  <h3>Developers</h3><ul class="refs">${DEVS.map(d => `<li><b>${d[0]}</b> — ${d[5]}, ${d[1]} · <a href="mailto:${d[2]}">${d[2]}</a></li>`).join('')}</ul>`;
 }
 
 /* ================= ILLUSTRATIONS (concept + zone figures) ================= */
@@ -1740,117 +1689,52 @@ function fitSvg(svg, pad = 10) {
     const box = svg.parentElement; if (box && box.classList.contains('fitbox')) { const hh = Math.round(box.clientWidth * vb[3] / vb[2]); if (Math.abs(box.clientHeight - hh) > 1) box.style.height = hh + 'px'; } } catch (e) { }
 }
 
-/* ---- concept diagram ---- */
-function drawFlow(svgEl) {
-  const svg = svgEl || $('svgFlow'); if (!R || !svg) return; const [Wd, Hd] = figDims(svg, 0.5); if (Wd < 60) return;
-  const mode = $('flowMode').value, i = S.inp, g = R.geom, m = R.mw[0], span = i.W, Hb = g.ridge;
-  const xMin = -1.15 * span, xMax = 2.05 * span, zMax = Math.max(Hb * 2.5, span * 0.6);
-  const pad = { l: 16, r: 16, t: 20, b: 30 };
-  const sc = Math.min((Wd - pad.l - pad.r) / (xMax - xMin), (Hd - pad.t - pad.b) / zMax);
-  const ox = pad.l + ((Wd - pad.l - pad.r) - (xMax - xMin) * sc) / 2 - xMin * sc, oy = Hd - pad.b;
-  const X = x => ox + x * sc, Y = z => oy - z * sc;
-  const top = y => roofZ(i.L / 2, Math.max(0, Math.min(span, y)));
-  const T = mode === 'T', wc = T ? 'var(--tor)' : 'var(--wind)';
-  let o = '';
-  // ground
-  o += LN(X(xMin), Y(0), X(xMax), Y(0), 'var(--mute)', 2);
-  for (let x = xMin; x < xMax; x += span / 10) o += LN(X(x), Y(0) + 1, X(x) - 6, Y(0) + 8, 'var(--mute)', 1);
-  // building
-  const n = 50, prof = []; for (let k = 0; k <= n; k++) { const y = span * k / n; prof.push([y, top(y)]); }
-  o += `<polygon points="${X(0)},${Y(0)} ${prof.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')} ${X(span)},${Y(0)}" style="fill:var(--face);stroke:var(--ink)" stroke-width="1.8"/>`;
-  const marks = [];
-  if (!T) {
-    // boundary-layer profile
-    const x0 = -0.95 * span, Lmax = 0.55 * span, kTop = ENG.Kz(zMax, i.exp, 'formula');
-    const tips = []; const nz = 9;
-    o += LN(X(x0), Y(0), X(x0), Y(zMax * 0.95), 'var(--mute)', 1.2);
-    for (let k = 1; k <= nz; k++) { const z = zMax * 0.95 * k / nz, l = Lmax * Math.sqrt(ENG.Kz(z, i.exp, 'formula') / kTop); tips.push([x0 + l, z]); o += arrowSVG(X(x0), Y(z), X(x0 + l), Y(z), 'var(--wind)', 1.6); }
-    o += `<polyline fill="none" style="stroke:var(--wind)" stroke-width="2" points="${[[x0, 0], ...tips].map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
-    marks.push([X(x0) - 2, Y(zMax * 0.98), '1']);
-    // streamlines
-    const Hmax = Math.max(...prof.map(p => p[1]));
-    let run = 0; const env = x => {
-      if (x < 0) return top(0) * Math.exp(-Math.pow(x / (0.32 * span), 2)) + 0.25 * i.he * Math.exp(-Math.pow(x / (0.25 * span), 2));
-      if (x <= span) { const bub = g.theta < 25 ? 0.3 * i.he * Math.exp(-Math.pow((x - 0.12 * span) / (0.22 * span), 2)) : 0; let mx = 0; for (let k = 0; k <= 20; k++) mx = Math.max(mx, top(x * k / 20)); return mx + bub; }
-      return Hmax * Math.exp(-Math.pow((x - span) / (0.85 * span), 2));
-    };
-    [0.85, 1.2, 1.6, 2.05].forEach((f, k) => {
-      const zs = Hb * f; if (zs > zMax * 0.92) return;
-      const gap = 0.1 * Hb, dec = Math.exp(-Math.max(0, zs - Hb) / (1.4 * Hb));
-      const pts = []; for (let x = x0 + Lmax * 0.9; x <= xMax; x += span / 60) pts.push([x, zs + Math.max(0, env(x) + gap - zs * 0.85) * dec]);
-      const sm = pts.map((p, j) => { let a = 0, c = 0; for (let q = -4; q <= 4; q++) { const r = pts[j + q]; if (r) { a += r[1]; c++; } } return [p[0], a / c]; });
-      o += `<polyline fill="none" style="stroke:var(--wind)" stroke-opacity=".75" stroke-width="1.6" points="${sm.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
-      const e = sm[sm.length - 3], e2 = sm[sm.length - 1]; o += arrowSVG(X(e[0]), Y(e[1]), X(e2[0]), Y(e2[1]), 'var(--wind)', 1.6);
-    });
-    // stagnation streamline
-    const zst = 0.62 * i.he;
-    o += `<path d="M${X(x0 + Lmax * 0.9)},${Y(zst)} L${X(-0.12 * span)},${Y(zst)} Q${X(-0.02 * span)},${Y(zst)} ${X(-0.02 * span)},${Y(zst - 0.35 * i.he)}" fill="none" style="stroke:var(--wind)" stroke-width="1.6"/>`;
-    o += arrowSVG(X(-0.02 * span), Y(zst - 0.2 * i.he), X(-0.02 * span), Y(zst - 0.42 * i.he), 'var(--wind)', 1.6);
-    o += `<path d="M${X(-0.12 * span)},${Y(zst)} Q${X(-0.02 * span)},${Y(zst)} ${X(-0.02 * span)},${Y(zst + 0.3 * i.he)}" fill="none" style="stroke:var(--wind)" stroke-width="1.6"/>`;
-    marks.push([X(-0.06 * span), Y(zst) - 16, '2']);
-    // separation bubble & wake
-    const bx = g.theta < 25 ? 0.16 * span : 0.72 * span, bz = top(bx) + 0.12 * i.he;
-    o += `<ellipse cx="${X(bx)}" cy="${Y(bz)}" rx="${0.15 * span * sc}" ry="${Math.max(8, 0.12 * i.he * sc)}" fill="none" style="stroke:#0b4f8a" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-    marks.push([X(bx), Y(bz) - Math.max(8, 0.12 * i.he * sc) - 14, '3']);
-    [[1.25, 0.45], [1.55, 0.7]].forEach(([fx, fz]) => o += `<ellipse cx="${X(span * fx)}" cy="${Y(i.he * fz)}" rx="${0.16 * span * sc}" ry="${0.22 * i.he * sc}" fill="none" style="stroke:#0b4f8a" stroke-width="1.3" stroke-dasharray="5 4"/>`);
-    marks.push([X(span * 1.25), Y(i.he * 0.45) - 0.22 * i.he * sc - 12, '4']);
-    // surface pressure arrows (external, wind)
-    const AL = Math.min(34, span * sc * 0.12);
-    for (let k = 1; k <= 4; k++) { const z = i.he * (k - 0.5) / 4; o += arrowSVG(X(0) - AL, Y(z), X(0) - 2, Y(z), '#c1121f', 1.8); }
-    for (let k = 1; k <= 3; k++) { const z = top(span) * (k - 0.5) / 3; o += arrowSVG(X(span) + 2, Y(z), X(span) + AL, Y(z), '#0b4f8a', 1.8); }
-    for (let k = 0; k < 5; k++) { const y = span * (k + 0.5) / 5, z = top(y); const r = valueAt('roof', i.L / 2, y, z, { set: 'mw27', haz: 'W', dir: 0, pi: 0, rc: 1 }); if (!r) continue; const v = r.v; o += v > 0 ? arrowSVG(X(y), Y(z) - AL, X(y), Y(z) - 2, '#c1121f', 1.8) : arrowSVG(X(y), Y(z) - 2, X(y), Y(z) - AL, '#0b4f8a', 1.8); }
-    // internal
-    const cxm = X(span / 2), czm = Y(i.he * 0.45);
-    [[-1, 0], [1, 0], [0, -1]].forEach(([dx, dy]) => { o += arrowSVG(cxm + dx * 6, czm + dy * 6, cxm + dx * 26, czm + dy * 26, '#c1121f', 1.3); o += arrowSVG(cxm + dx * 50, czm + dy * 44, cxm + dx * 30, czm + dy * 30, '#0b4f8a', 1.3); });
-    marks.push([cxm + 36, czm + 22, '5']);
-    o += T_(X(span / 2), Y(0) + 22, `W = ${fu('L', span)}`, { a: 'middle', c: 'var(--mute)', fs: 11.5 });
-  } else {
-    // uniform tornado profile
-    const x0 = -0.95 * span, Lc = 0.4 * span, nz = 9;
-    o += LN(X(x0), Y(0), X(x0), Y(zMax * 0.95), 'var(--mute)', 1.2);
-    for (let k = 1; k <= nz; k++) { const z = zMax * 0.95 * k / nz; o += arrowSVG(X(x0), Y(z), X(x0 + Lc * (z > 200 ? Math.sqrt(ENG.KzTor(z)) : 1)), Y(z), 'var(--tor)', 1.6); }
-    o += LN(X(x0 + Lc), Y(0), X(x0 + Lc), Y(zMax * 0.95), 'var(--tor)', 2);
-    marks.push([X(x0) - 2, Y(zMax * 0.98), '1']);
-    // funnel
-    const fx = 1.55 * span, fTop = zMax * 0.97, fBot = 0.05 * zMax, rTop = 0.42 * span, rBot = 0.06 * span;
-    const L1 = [], L2 = []; for (let k = 0; k <= 30; k++) { const t = k / 30, z = fBot + (fTop - fBot) * t, r = rBot + (rTop - rBot) * Math.pow(t, 1.7); L1.push([fx - r, z]); L2.push([fx + r, z]); }
-    o += `<path d="M${L1.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' L')} L${L2.reverse().map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' L')}Z" style="fill:var(--tor);stroke:var(--tor)" fill-opacity=".12" stroke-width="1.4"/>`;
-    for (let k = 1; k <= 6; k++) { const t = k / 7, z = fBot + (fTop - fBot) * t, r = rBot + (rTop - rBot) * Math.pow(t, 1.7); o += `<ellipse cx="${X(fx)}" cy="${Y(z)}" rx="${r * sc}" ry="${Math.max(3, r * sc * 0.18)}" fill="none" style="stroke:var(--tor)" stroke-width="1.2"/>`; o += arrowSVG(X(fx) + r * sc * 0.2, Y(z) + Math.max(3, r * sc * 0.18), X(fx) - r * sc * 0.2, Y(z) + Math.max(3, r * sc * 0.18), 'var(--tor)', 1.2); }
-    marks.push([X(fx), Y(fTop) + 16, '2']);
-    // radial inflow + updraft over roof
-    for (let k = 0; k < 3; k++) { const z = 0.2 * i.he + k * 0.25 * i.he; o += arrowSVG(X(span * 1.12), Y(z), X(fx - rBot * 2.2), Y(z + 0.15 * i.he), 'var(--tor)', 1.4); }
-    for (let k = 0; k < 5; k++) { const y = span * (k + 0.5) / 5, z = top(y); o += arrowSVG(X(y), Y(z) - 3, X(y), Y(z) - Math.min(44, span * sc * 0.16), '#0b4f8a', 2); }
-    marks.push([X(span * 0.5), Y(top(span / 2)) - Math.min(44, span * sc * 0.16) - 14, '3']);
-    // internal pressure – atmospheric drop
-    const cxm = X(span / 2), czm = Y(i.he * 0.45);
-    [[-1, 0], [1, 0], [0, -1]].forEach(([dx, dy]) => o += arrowSVG(cxm + dx * 6, czm + dy * 6, cxm + dx * 34, czm + dy * 34, '#c1121f', 1.8));
-    marks.push([cxm + 40, czm + 22, '4']);
-    o += T_(X(span / 2), Y(0) + 22, `W = ${fu('L', span)}`, { a: 'middle', c: 'var(--mute)', fs: 11.5 });
-  }
-  o += marks.map(mk => NUM(mk[0], mk[1], mk[2], wc)).join('');
-  svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = o; richify(svg); richify(svg.closest('.card')); fitSvg(svg);
-  const lw = m.cp.lw, rp = m.roofParts.map(p => `${p.name.toLowerCase()} ${p.c1 !== null ? sg(p.c1) : ''}${p.c1 !== null && p.c2 !== null ? ' / ' : ''}${p.c2 !== null ? sg(p.c2) : ''}`).join('; ');
-  $('flowSub').innerHTML = !T ? `<ol style="margin:4px 0 0;padding-left:20px;columns:2 320px">
-    <li><b>Boundary layer</b> — wind speed grows with height over Exposure ${i.exp} terrain; K<sub>z</sub> = ${nf(ENG.Kz(15, i.exp, 'formula'), 2)} at 15 ft to ${nf(R.Kh, 2)} at h (Table 26.10-1), so q<sub>z</sub> rises with z.</li>
-    <li><b>Stagnation</b> on the windward wall (≈ 0.7h): positive pressure, C<sub>p</sub> = +0.8 with q<sub>z</sub>.</li>
-    <li><b>Flow separation</b> at the ${g.theta < 25 ? 'windward eave' : 'ridge'} → suction on the roof: ${esc(rp)}.</li>
-    <li><b>Wake</b> behind the building → leeward wall suction C<sub>p</sub> = ${sg(lw)}; side walls −0.70.</li>
-    <li><b>Internal pressure</b> through openings acts on every inside face: ±(GC<sub>pi</sub>) = ±${nf(R.par.gcpi, 2)}; both signs are checked.</li></ol>`
-    : `<ol style="margin:4px 0 0;padding-left:20px;columns:2 320px">
-    <li><b>No boundary-layer reduction</b> near the ground: K<sub>zTor</sub> = 1.0 up to 200 ft (Table 32.10-1); no topographic speed-up (Sec. 32.8). q<sub>hT</sub> = ${fu('P', R.qhT)} for V<sub>T</sub> = ${fu('V', i.VT)}.</li>
-    <li><b>Rotating vortex</b> — the tornado can come from any direction (Sec. 32.5.3); same C<sub>p</sub> and GC<sub>p</sub> as wind with K<sub>dT</sub> = 0.80 (MWFRS) and G<sub>T</sub> = 0.85.</li>
-    <li><b>Updraft / vertical winds</b> increase roof uplift: K<sub>vT</sub> = 1.1 for MWFRS and 1.05–1.3 for C&amp;C roof zones (Table 32.14-1).</li>
-    <li><b>Atmospheric pressure drop</b> in the vortex core raises the inside-to-outside pressure difference: (GC<sub>piT</sub>) = ${sg(R.par.gcpiT[0])} / ${sg(R.par.gcpiT[1])} (Table 32.13-1), not reduced by K<sub>dT</sub>.</li></ol>`;
-}
-$('flowMode').addEventListener('change', () => drawFlow());
+
 
 /* ---- roof zone figure ---- */
 function zoneGrid(nx, ny) { const i = S.inp, c = []; for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) c.push(ccZone(i.L * (p + .5) / nx, i.W * (q + .5) / ny)); return (p, q) => (p < 0 || q < 0 || p >= nx || q >= ny) ? null : c[p * ny + q]; }
+// Zone name in a small rounded tag (lines behind it stay hidden).
+function zoneTagSVG(x, y, zn, fs = 13) { const w = 10 + fs * 0.62 * String(zn).length, h = fs + 6;
+  return `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1"/>` + T_(x, y + fs * 0.36, zn, { a: 'middle', fs, b: true, halo: false }); }
+// One label per zone, at the cell farthest from the zone's edges (nearest the zone's centre on ties),
+// so ring-shaped zones are labelled mid-band and the labels line up rather than bunching at a corner.
+function zoneLabelsSVG(Z, nx, ny, cx, cy, zones, fs = 13) {
+  let o = '';
+  const depth = (p, q, zn) => { for (let k = 1; k < 40; k++) { for (let u = -k; u <= k; u++) for (let v = -k; v <= k; v++) { if (Math.abs(u) !== k && Math.abs(v) !== k) continue; if (Z(p + u, q + v) !== zn) return k; } } return 40; };
+  const Xc = cx((nx - 1) / 2), Yc = cy((ny - 1) / 2);
+  zones.forEach(zn => {
+    let sx = 0, sy = 0, n = 0; for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) if (Z(p, q) === zn) { sx += p; sy += q; n++; }
+    if (!n) return; const mx = sx / n, my = sy / n; let best = null, bs = -1, bd = Infinity;
+    for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) { if (Z(p, q) !== zn) continue;
+      const s = depth(p, q, zn), d = (p - mx) ** 2 + (q - my) ** 2; if (s > bs || (s === bs && d < bd)) { bs = s; bd = d; best = [p, q]; } }
+    const tx = cx(best[0]), ty = cy(best[1]);
+    const tag = (x, y) => zoneTagSVG(x, y, zn, fs);
+    if (n < 0.03 * nx * ny && bs <= 1) { // thin corner zone: tag outside the outline with a short leader
+      const dx = tx - Xc, dy = ty - Yc, dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+      const ex = tx + ux * 32, ey = ty + uy * 32;
+      o += LN(tx, ty, ex - ux * 10, ey - uy * 10, 'var(--ink)', 1) + tag(ex, ey);
+    } else o += tag(tx, ty);
+  });
+  return o;
+}
+// Natural zone order: 1′, 1, 2, 2′, 3 ... (primed zone before the plain one).
+const zoneKey = z => { const n = parseFloat(z); return (isNaN(n) ? 99 : n) - (/['′]/.test(z) ? 0.5 : 0); };
+const byZone = (a, b) => zoneKey(a.zone) - zoneKey(b.zone) || String(a.zone).localeCompare(String(b.zone));
+// Zone shade: darker = more severe suction (equal values share a shade).
+function zoneShade(rows, haz) { const lv = [...new Set(rows.map(r => Math.abs(r[haz].neg).toFixed(2)))].sort((a, b) => a - b), n = lv.length;
+  return r => { const k = lv.indexOf(Math.abs(r[haz].neg).toFixed(2)); return `rgba(11,79,138,${(0.10 + 0.42 * (n > 1 ? k / (n - 1) : 1)).toFixed(3)})`; }; }
+// Aligned value table under a zone figure.
+function zoneLegendHTML(rows, haz, sw, note) {
+  const hz = haz === 'T' ? 'Tornado' : 'Wind';
+  return `<p class="small zlcap">${hz} design values at A = ${fu('A', S.inp.A)}</p><table class="zleg"><thead><tr><th class="l" colspan="2">Zone</th><th>GC<sub>p</sub> −</th><th>GC<sub>p</sub> +</th><th>p − (${un('P')})</th><th>p + (${un('P')})</th></tr></thead><tbody>` +
+    [...rows].sort(byZone).map(r => `<tr><td class="sw"><i style="background:${sw(r)}"></i></td><td class="l">Zone ${esc(r.zone)}</td><td>${r.gNeg === null ? '—' : sg(r.gNeg)}</td><td>${r.gPos === null ? '—' : sg(r.gPos)}</td><td class="neg">${fp(r[haz].neg)}</td><td class="pos">${r[haz].pos === null ? '—' : fp(r[haz].pos)}</td></tr>`).join('') +
+    `</tbody></table>${note ? `<p class="small zlnote">${note}</p>` : ''}`;
+}
 function drawZRoof(svgEl) {
   const svg = svgEl || $('svgZRoof'); if (!R) return; const [Wd, Hd] = figDims(svg, 0.9); if (Wd < 60) return;
   const i = S.inp, h = R.geom.h, a = R.a.a, key = R.fig.key, haz = $('zfHaz').value;
   $('zRoofT').textContent = `Roof zones — ${ENG.figTitle(R.fig)}`;
-  $('zRoofS').textContent = `${R.a.rule.split(';')[0]} → a = ${fu('L', a)} · h = ${fu('L', h)} · values: ${haz === 'T' ? 'tornado' : 'wind'} suction at A = ${fu('A', i.A)}`;
+  $('zRoofS').textContent = `Edge distance a = ${fu('L', a)}, h = ${fu('L', h)}${R.geom.theta <= 10 && i.roof !== 'flat' ? ' (eave height, θ ≤ 10°)' : ' (mean roof height)'}, effective wind area A = ${fu('A', i.A)}.`;
   const botH = 110;
   const pad = { l: 104, r: 34, t: 66, b: 62 + botH };
   const sc = Math.min((Wd - pad.l - pad.r) / i.L, (Hd - pad.t - pad.b) / i.W);
@@ -1858,8 +1742,9 @@ function drawZRoof(svgEl) {
   const nx = 90, ny = Math.max(20, Math.round(90 * i.W / i.L)), Z = zoneGrid(nx, ny);
   let o = `<rect x="${X(0)}" y="${Y(i.W)}" width="${i.L * sc}" height="${i.W * sc}" style="fill:var(--bg);stroke:var(--ink)" stroke-width="2"/>`;
   // tint by zone severity
-  const rows = R.cc.rows.filter(r => r.grp === 'Roof'), vmax = Math.max(...rows.map(r => Math.abs(r[haz].neg)));
-  for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) { const r = rows.find(rr => rr.zone === Z(p, q)); if (!r) continue; const t = Math.abs(r[haz].neg) / vmax; o += `<rect x="${X(i.L * p / nx).toFixed(2)}" y="${Y(i.W * (q + 1) / ny).toFixed(2)}" width="${(i.L / nx * sc + .5).toFixed(2)}" height="${(i.W / ny * sc + .5).toFixed(2)}" style="fill:#0b4f8a" fill-opacity="${(0.06 + 0.3 * t * t).toFixed(3)}"/>`; }
+  const present = new Set(); for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) present.add(Z(p, q));
+  const rows = R.cc.rows.filter(r => r.grp === 'Roof' && present.has(r.zone)), shade = zoneShade(rows, haz);
+  for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) { const r = rows.find(rr => rr.zone === Z(p, q)); if (!r) continue; o += `<rect x="${X(i.L * p / nx).toFixed(2)}" y="${Y(i.W * (q + 1) / ny).toFixed(2)}" width="${(i.L / nx * sc + .5).toFixed(2)}" height="${(i.W / ny * sc + .5).toFixed(2)}" style="fill:${shade(r)}"/>`; }
   // dashed boundaries
   const cw = i.L / nx * sc, ch = i.W / ny * sc;
   for (let p = 0; p < nx; p++) for (let q = 0; q < ny; q++) { const z = Z(p, q), x = X(i.L * p / nx), y = Y(i.W * (q + 1) / ny);
@@ -1869,19 +1754,12 @@ function drawZRoof(svgEl) {
   o += `<rect x="${X(0)}" y="${Y(i.W)}" width="${i.L * sc}" height="${i.W * sc}" fill="none" style="stroke:var(--ink)" stroke-width="2"/>`;
   if (i.roof === 'gable') o += LN(X(0), Y(i.W / 2), X(i.L), Y(i.W / 2), 'var(--ink)', 1.6);
   if (i.roof === 'hip') { const r0 = Math.min(i.W / 2, i.L / 2), r1 = Math.max(i.L - i.W / 2, i.L / 2); [[0, 0, r0, i.W / 2], [0, i.W, r0, i.W / 2], [i.L, 0, r1, i.W / 2], [i.L, i.W, r1, i.W / 2], [r0, i.W / 2, r1, i.W / 2]].forEach(s2 => o += LN(X(s2[0]), Y(s2[1]), X(s2[2]), Y(s2[3]), 'var(--ink)', 1.6)); }
-  // zone labels at interior-most cells
-  const used = [];
-  const score = (p, q, z) => { let n = 0; for (let u = -2; u <= 2; u++) for (let v = -2; v <= 2; v++) if (Z(p + u, q + v) === z) n++; return n; };
-  rows.forEach(r => {
-    const cand = []; for (let p = 0; p < nx; p += 1) for (let q = 0; q < ny; q += 1) if (Z(p, q) === r.zone) cand.push([score(p, q, r.zone), p, q]);
-    cand.sort((A, B) => B[0] - A[0]); let k = 0;
-    for (const [, p, q] of cand) { if (k >= 2) break; const tx = X(i.L * (p + .5) / nx), ty = Y(i.W * (q + .5) / ny); if (used.some(u => Math.hypot(u[0] - tx, u[1] - ty) < 56)) continue; used.push([tx, ty]); k++;
-      o += NUM(tx, ty - 6, r.zone, '#0b4f8a'); if (k === 1) o += T_(tx, ty + 19, fp(r[haz].neg), { a: 'middle', fs: 11.5, b: true, c: '#0b4f8a' }); }
-  });
+  // one label per zone; values are in the table below the figure
+  o += zoneLabelsSVG(Z, nx, ny, p => X(i.L * (p + .5) / nx), q => Y(i.W * (q + .5) / ny), rows.map(r => r.zone), 14);
   // dimensions per figure (ASCE notation)
   const dims = [];
   const H06 = 0.6 * h, H02 = 0.2 * h;
-  if (key === 'g2A') { dims.push(['x', 0, H02, '0.2h'], ['x', 0, H06, '0.6h', 2], ['y', i.W - H06, i.W, '0.6h'], ['y', i.W - 2 * H06, i.W - H06, '0.6h']); }
+  if (key === 'g2A') { dims.push(['x', 0, H02, '0.2h'], ['x', 0, H06, '0.6h', 2], ['y', i.W - H06, i.W, '0.6h']); }
   else if (key === 'roof_hr') dims.push(['x', 0, a, 'a'], ['x', 0, 2 * a, '2a', 2], ['y', i.W - a, i.W, 'a']);
   else if (key === 'g2B' || key === 'g2C') dims.push(['x', 0, a, 'a'], ['y', i.W / 2, i.W / 2 + a, 'a'], ['y', i.W / 2 - a, i.W / 2, 'a']);
   else if (key === 'g2D') dims.push(['x', 0, a, 'a'], ['y', i.W - a, i.W, 'a']);
@@ -1897,7 +1775,7 @@ function drawZRoof(svgEl) {
   });
   o += dimH(X(0), X(i.L), Y(0) + 40, `L = ${fu('L', i.L)}`, false);
   o += T_(X(i.L) + 10, Y(i.W / 2), `W = ${fu('L', i.W)}`, { fs: 11.5, c: 'var(--mute)', rot: 90, a: 'middle' });
-  if (i.roof === 'mono') { o += T_(X(i.L / 2), Y(i.W) - 4, 'high eave', { a: 'middle', fs: 11, c: 'var(--mute)' }); }
+  if (i.roof === 'mono') { o += T_(X(i.L / 2), Y(i.W) - 4, 'High eave', { a: 'middle', fs: 11, c: 'var(--mute)' }); }
   // mini elevation (bottom right) and notes (bottom left)
   const ew = Math.min(240, Wd * 0.5), eh = botH - 34, ex = (Wd - ew) / 2, ey = Hd - botH + 6;
   const span = i.W, ztop = R.geom.ridge, es = Math.min(ew / span, eh / ztop), eX = y => ex + (ew - span * es) / 2 + y * es, eY = z => ey + eh - z * es;
@@ -1906,11 +1784,11 @@ function drawZRoof(svgEl) {
   o += LN(eX(-span * 0.08), eY(0), eX(span * 1.08), eY(0), 'var(--mute)', 1.4);
   o += dimV(eY(h), eY(0), eX(span) + 12, `h = ${f('L', h, 1)}`, false);
   if (R.geom.theta > 0) o += T_(eX(span * 0.1), eY(roofZ(i.L / 2, span * 0.1)) - 8, `θ = ${nf(R.geom.theta, 1)}°`, { fs: 11.5, b: true });
-  o += T_(ex + ew / 2, eY(0) + 16, 'ELEVATION', { a: 'middle', fs: 11, c: 'var(--mute)' });
-  const notes = [R.geom.theta <= 10 && i.roof !== 'flat' ? 'h = eave height (θ ≤ 10°)' : 'h = mean roof height'];
-  if (R.cc.parapetZ3as2) notes.push('Parapet ≥ 3 ft: Zone 3 uses Zone 2 values'); if (key === 'g2A' && R.geom.least <= 2.4 * h) notes.push('No Zone 1′: least dimension ≤ 2.4h');
-  if (key === 'g2A') notes.push('Zone 3: L-shape 0.6h × 0.2h at corners');
-  $('zRoofS').textContent += ' · ' + notes.join(' · ');
+  o += T_(ex + ew / 2, eY(0) + 16, 'Elevation', { a: 'middle', fs: 11, c: 'var(--mute)' });
+  const notes = [];
+  if (R.cc.parapetZ3as2) notes.push('Parapet at least 3 ft high, so Zone 3 uses the Zone 2 values.');
+  if (key === 'g2A' && R.geom.least <= 2.4 * h) notes.push('No Zone 1′, because the least dimension is not more than 2.4h.');
+  $('zRoofL').innerHTML = zoneLegendHTML(rows, haz, shade, notes.join(' '));
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = o; richify(svg); richify(svg.closest('.card')); fitSvg(svg);
 }
 /* ---- wall zone figure (oblique view like Fig. 30.3-1) ---- */
@@ -1919,9 +1797,9 @@ function drawZWall(svgEl) {
   const i = S.inp, a = R.a.a, haz = $('zfHaz').value, g = R.geom;
   const r4 = R.cc.rows.find(r => r.grp === 'Wall' && r.zone === '4'), r5 = R.cc.rows.find(r => r.grp === 'Wall' && r.zone === '5');
   $('zWallT').textContent = `Wall zones — ${ENG.CC[R.cc.wallKey].title}`;
-  $('zWallS').textContent = `Zone 5 extends a = ${fu('L', a)} from each corner; Zone 4 elsewhere${R.cc.wallRed < 1 ? ' · values reduced 10% (θ ≤ 10°, Note 5)' : ''} · ${haz === 'T' ? 'tornado' : 'wind'} at A = ${fu('A', i.A)}`;
+  $('zWallS').textContent = `Zone 5 within a = ${fu('L', a)} of each corner, Zone 4 elsewhere. Effective wind area A = ${fu('A', i.A)}.${R.cc.wallRed < 1 ? ' Values reduced 10% (θ ≤ 10°, Note 5).' : ''}`;
   const k = 0.55, ang = Math.PI / 6; // oblique depth factor
-  const ztop = g.ridge, tabH = 96;
+  const ztop = g.ridge, tabH = 0;
   const W0 = i.L + i.W * k * Math.cos(ang);
   const pad = { l: 70, r: 24, t: 24, b: 50 + tabH };
   let sc = (Wd - pad.l - pad.r) / W0;
@@ -1931,8 +1809,8 @@ function drawZWall(svgEl) {
   const ox = pad.l, oy = Hd - pad.b;
   const P = (x, y, z) => [ox + (x + y * k * Math.cos(ang)) * sc, oy - (z * ex + y * k * Math.sin(ang)) * sc];
   const poly = (pts, st) => `<polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" style="${st}"/>`;
-  const vmax = Math.max(Math.abs(r4[haz].neg), Math.abs(r5[haz].neg));
-  const tint = r => `fill:#0b4f8a;fill-opacity:${(0.08 + 0.32 * Math.pow(Math.abs(r[haz].neg) / vmax, 2)).toFixed(3)};stroke:none`;
+  const wshade = zoneShade([r4, r5], haz);
+  const tint = r => `fill:${wshade(r)};stroke:none`;
   let o = '';
   // front wall (y=0): zones
   const a1 = Math.min(a, i.L / 2), a2 = Math.min(a, i.W / 2);
@@ -1957,23 +1835,17 @@ function drawZWall(svgEl) {
   o += poly([P(i.L, 0, 0), ...ept, P(i.L, i.W, 0)], 'fill:none;stroke:var(--ink);stroke-width:1.6');
   [a1, i.L - a1].forEach(x => { const p = P(x, 0, 0), q2 = P(x, 0, i.he); o += LN(p[0], p[1], q2[0], q2[1], 'var(--ink)', 1.1, '5 4'); });
   [a2, i.W - a2].forEach(y => { const p = P(i.L, y, 0), q2 = P(i.L, y, endTop(y)); o += LN(p[0], p[1], q2[0], q2[1], 'var(--ink)', 1.1, '5 4'); });
-  // numbers
-  const c4 = P(i.L / 2, 0, i.he / 2), c5a = P(a1 / 2, 0, i.he / 2), c5b = P(i.L - a1 / 2, 0, i.he / 2), e4 = P(i.L, i.W / 2, i.he / 2), e5 = P(i.L, i.W - a2 / 2, i.he / 2);
-  o += NUM(c4[0], c4[1], '4', '#0b4f8a') + NUM(e4[0], e4[1], '4', '#0b4f8a');
-  [c5a, c5b, e5].forEach(c => { if (a1 * sc > 10) o += NUM(c[0], c[1], '5', '#c1121f'); });
+  // one label per zone (front wall)
+  const c4 = P(i.L / 2, 0, i.he / 2), c5 = P(i.L - a1 / 2, 0, i.he / 2), b5 = P(i.L - a1 / 2, 0, 0);
+  o += zoneTagSVG(c4[0], c4[1], '4', 14);
+  if (a1 * sc > 26) o += zoneTagSVG(c5[0], c5[1], '5', 14);
+  else o += LN(b5[0], b5[1] - 6, b5[0], b5[1] + 14, 'var(--ink)', 1) + zoneTagSVG(b5[0], b5[1] + 25, '5', 14); // narrow strip: tag below with a leader
   // dims
   const b0 = P(0, 0, 0), b1 = P(a1, 0, 0); o += dimH(b0[0], b1[0], b0[1] + 18, `a = ${f('L', a, 1)}`, false);
   const hT = P(0, 0, i.he); o += dimV(hT[1], b0[1], b0[0] - 10, `h_e = ${f('L', i.he, 1)}`);
   if (g.theta > 0 && i.roof !== 'flat') { const pp = P(i.L, i.W * 0.18, endTop(i.W * 0.18)); o += T_(pp[0] + 6, pp[1] - 4, `θ = ${nf(g.theta, 1)}°`, { fs: 11.5, b: true }); }
-  if (ex > 1.01) o += T_(Wd - 12, pad.t + 4, `vertical scale × ${nf(ex, 1)}`, { a: 'end', fs: 11, c: 'var(--mute)' });
-  // values table below the drawing
-  const ty0 = Hd - tabH + 4, cw2 = (Wd - 24) / 2;
-  o += `<rect x="10" y="${ty0 - 16}" width="${Wd - 20}" height="${tabH + 4}" rx="8" style="fill:var(--panel);stroke:var(--line)"/>`;
-  o += T_(20, ty0 + 2, `${haz === 'T' ? 'Tornado' : 'Wind'} design pressure (${un('P')}) at A = ${fu('A', i.A)}`, { fs: 12, b: true, halo: false });
-  [[r4, '4'], [r5, '5']].forEach(([r, z], j) => { const x = 20 + j * cw2;
-    o += T_(x, ty0 + 24, `Zone ${z}: GCp ${sg(r.gNeg)} / ${sg(r.gPos)}`, { fs: 12, halo: false });
-    o += T_(x, ty0 + 44, `${fp(r[haz].neg)}`, { fs: 14, b: true, c: '#0b4f8a', halo: false }) + T_(x + 78, ty0 + 44, `${fp(r[haz].pos)}`, { fs: 14, b: true, c: '#c1121f', halo: false }); });
-  o += T_(20, ty0 + 66, haz === 'T' ? `q_hT = ${fu('P', R.qhT)} · K_dT = ${nf(r4.kdT, 2)} · GCpiT = ${sg(R.par.gcpiT[0])} / ${sg(R.par.gcpiT[1])} (Eq. 32.17-1)` : `q_h = ${fu('P', R.qh)} · K_d = 0.85 · GCpi = ±${nf(R.par.gcpi, 2)} (Eq. 30.3-1)`, { fs: 11.5, c: 'var(--mute)', halo: false });
+  if (ex > 1.01) { const br = P(i.L, 0, 0); o += T_(br[0], br[1] + 50, `Vertical scale × ${nf(ex, 1)}`, { a: 'end', fs: 11, c: 'var(--mute)' }); }
+  $('zWallL').innerHTML = zoneLegendHTML([r4, r5], haz, wshade);
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = o; richify(svg); richify(svg.closest('.card')); fitSvg(svg);
 }
 /* ---- parapet load cases (Fig. 30.6-1) ---- */
@@ -1983,7 +1855,7 @@ function drawZPar(svgEl) {
   $('zParC').style.display = R.ccPar ? '' : 'none';
   if (!R.ccPar) { $('zParS').textContent = 'No parapet: enter a parapet height hp > 0 to see the four Fig. 30.6-1 load cases.'; svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = T_(Wd / 2, Hd / 2, 'Parapet height hp = 0 — not required', { a: 'middle', c: 'var(--mute)', fs: 14 }); return; }
   const q = haz === 'T' ? R.qpT : R.qp, K = haz === 'T' ? R.par.kdTcc : 0.85;
-  $('zParS').textContent = `q_p at top of parapet (${fu('L', R.zp)}) = ${fu('P', q)}, ${haz === 'T' ? 'K_dT' : 'K_d'} = ${nf(K, 2)}, A = ${fu('A', i.A)}. p_w front (positive wall), p_l back surface, p_total = net.`;
+  $('zParS').textContent = `Velocity pressure at the top of the parapet (${fu('L', R.zp)}): ${fu('P', q)}. Effective wind area A = ${fu('A', i.A)}. p_w acts on the front face, p_l on the back face, p_total is the net load.`;
   const panels = [['Load Case A — Edge', R.ccPar.A[0], 'A'], ['Load Case B — Edge', R.ccPar.B[0], 'B'], ['Load Case A — Corner', R.ccPar.A[1], 'A'], ['Load Case B — Corner', R.ccPar.B[1], 'B']];
   const cols = Wd < 560 ? 1 : 2, nrow = Math.ceil(4 / cols), pw = Wd / cols, ph = (Hd - 22) / nrow;
   let o = '';
@@ -2005,7 +1877,7 @@ function drawZPar(svgEl) {
     o += T_(lx - 10, top - 12, `p_w = ${f('P', pwv)} ${un('P')}`, { fs: 13, c: '#c1121f', b: true, a: 'end' });
     o += T_(rx + 10, top - 12, `p_l = ${f('P', plv)} ${un('P')}`, { fs: 13, c: '#0b4f8a', b: true });
     o += T_(cxp, bot + 22, `p_total = ${f('P', pt)} ${un('P')}`, { fs: 13.5, b: true, a: 'middle' });
-    o += T_(cxp, bot + 40, lc === 'A' ? `front: wall Zone ${c.z[0]} GCp ${sg(c.gf)} · back: roof Zone ${c.z.split('/')[1]} GCp ${sg(c.gb)}` : `front: wall Zone ${c.z} GCp ${sg(c.gf)} · back: wall Zone ${c.z} GCp ${sg(c.gb)}`, { a: 'middle', fs: 11.5, c: 'var(--mute)' });
+    o += T_(cxp, bot + 40, lc === 'A' ? `Front: wall Zone ${c.z[0]}, GCp ${sg(c.gf)}   Back: roof Zone ${c.z.split('/')[1]}, GCp ${sg(c.gb)}` : `Front: wall Zone ${c.z}, GCp ${sg(c.gf)}   Back: wall Zone ${c.z}, GCp ${sg(c.gb)}`, { a: 'middle', fs: 11.5, c: 'var(--mute)' });
   });
   o += T_(Wd / 2, Hd - 6, 'ASCE 7-22 Fig. 30.6-1 parapet load cases · arrows show the direction of load on each face', { a: 'middle', fs: 11.5, c: 'var(--mute)' });
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = o; richify(svg); richify(svg.closest('.card')); fitSvg(svg);
@@ -2028,7 +1900,7 @@ function drawZOh(svgEl) {
       o += LN(rx0, ry0, rx1, ry1, 'var(--ink)', 4) + LN(wallX, eaveY + Math.tan(th) * 0 + 2, wallX, Hd - 70, 'var(--ink)', 5);
       o += dimH(rx0, wallX, ry0 + 70, `overhang = ${fu('L', i.oh)}`, false);
       for (let j = 0; j < 3; j++) { const t = (j + .5) / 3, xx = rx0 + (wallX - rx0 - 6) * t, yy = ry0 + (eaveY - ry0) * t; o += arrowSVG(xx, yy - 6, xx, yy - 40, '#0b4f8a', 1.8); o += arrowSVG(xx, yy + 50, xx, yy + 8, '#c1121f', 1.8); }
-      o += T_(rx0, 54, 'top: roof suction', { fs: 11, c: '#0b4f8a' }) + T_(rx0, ry0 + 100, 'soffit: positive wall pressure', { fs: 11, c: '#c1121f' });
+      o += T_(rx0, 54, 'Top: roof suction', { fs: 11, c: '#0b4f8a' }) + T_(rx0, ry0 + 100, 'Soffit: positive wall pressure', { fs: 11, c: '#c1121f' });
       let ty = Hd - 58; o += T_(x0 + 12, ty - 4, `Net overhang ${haz === 'T' ? 'tornado' : 'wind'} pressure:`, { fs: 12, b: true });
       ohRows.forEach(r => { ty += 16; o += T_(x0 + 12, ty, `Zone ${r.zone}: GCp ${sg(r.gNeg)} → ${fp(r[haz].neg)} ${un('P')}`, { fs: 11.5, c: '#0b4f8a' }); });
     } else {
@@ -2040,7 +1912,7 @@ function drawZOh(svgEl) {
       o += dimV(cy, gY, wallX - cl - 10, `h_c = ${f('L', i.hc, 1)}`) + dimV(topY, gY, wallX + cw * 0.16 + 12, `h_e = ${f('L', i.he, 1)}`, false);
       for (let j = 0; j < 3; j++) { const xx = wallX - cl + cl * (j + .5) / 3; o += arrowSVG(xx, cy - 8, xx, cy - 44, '#0b4f8a', 1.8); o += arrowSVG(xx, cy + 46, xx, cy + 8, '#c1121f', 1.4); }
       let ty = Hd - 40; o += T_(x0 + 12, ty, `h_c/h_e = ${nf(c.ratio, 2)} → net uplift GCp ${sg(c.gn)}: ${fp(c[haz].neg)} ${un('P')}`, { fs: 11.5, c: '#0b4f8a' });
-      o += T_(x0 + 12, ty + 16, `net downward GCp ${sg(c.gp)}: ${fp(c[haz].pos)} ${un('P')}`, { fs: 11.5, c: '#c1121f' });
+      o += T_(x0 + 12, ty + 16, `Net downward GCp ${sg(c.gp)}: ${fp(c[haz].pos)} ${un('P')}`, { fs: 11.5, c: '#c1121f' });
     }
   });
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); svg.innerHTML = o; richify(svg); richify(svg.closest('.card')); fitSvg(svg);
@@ -2048,15 +1920,14 @@ function drawZOh(svgEl) {
 function drawZoneFigs() { if (!R) return; drawZRoof(); drawZWall(); drawZPar(); drawZOh(); }
 $('zfHaz').addEventListener('change', () => drawZoneFigs());
 ['svgZRoof', 'svgZWall', 'svgZPar', 'svgZOh'].forEach(id => new ResizeObserver(() => drawZoneFigs()).observe($(id)));
-new ResizeObserver(() => drawFlow()).observe($('svgFlow'));
 
 /* ================= v2: parapet calculation, area tables, chips, footer ================= */
-// [name, title, email, LinkedIn URL, short introduction]
+// [name, title, email, LinkedIn URL, short introduction, role]
 const DEVS = [
   ['Hassan Tahir', 'Structural Engineer', 'ehassantahir@gmail.com', 'https://www.linkedin.com/in/engrhassantahir/',
-    'Hassan Tahir is a structural engineer and co-developer of this software. He builds engineering software that turns code provisions such as the ASCE/SEI 7-22 wind and tornado requirements into transparent, traceable calculations, so engineers can check every number back to its clause.'],
-  ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com']];
-const APP_VER = '1.0.10';
+    'Hassan Tahir is a structural engineer and the founder of this software. He builds engineering software that turns code provisions such as the ASCE/SEI 7-22 wind and tornado requirements into transparent, traceable calculations, so engineers can check every number back to its clause.', 'Founder'],
+  ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com', null, null, 'Co-founder']];
+const APP_VER = '1.0.11';
 const TERMS = [
   'The software and its outputs are provided to qualified, licensed design professionals as a calculation aid. Use of the software constitutes acceptance of these terms.',
   'The user is solely responsible for the selection of input data (including basic wind speed V, tornado speed V_T, exposure, risk category, enclosure classification and topography), for confirming that the building falls within the scope of the procedures used, and for the review and approval of all results.',
@@ -2080,18 +1951,16 @@ const NICK = 'HT·QAM';
 function renderFooter() {
   const logo = document.querySelector('header .logo').outerHTML;
   $('appFoot').innerHTML = `<div class="fb">${logo}<div><b>${NICK} Wind &amp; Tornado Load Designer</b><br>Version ${APP_VER} · ASCE/SEI 7-22 · Chapters 26–30 and 32</div></div>
-  <div class="fa">${DEVS.map(d => `<div><b>${d[0]}</b><br>${d[1]}<br><a href="mailto:${d[2]}">${d[2]}</a></div>`).join('')}</div>
+  <div class="fa">${DEVS.map(d => `<div><b>${d[0]}</b><br>${d[5]}, ${d[1]}<br><a href="mailto:${d[2]}">${d[2]}</a></div>`).join('')}</div>
   <div>Design aid for licensed professionals. Pressures are strength-level and must be checked by the engineer of record. See <a href="#refs">References</a> for the terms and disclaimer, and <a href="#authors">Authors</a>.</div>`;
 }
 function renderAuthors() {
-  $('authorsBody').innerHTML = `<div class="auth">${DEVS.map(d => `<div class="acard"><div class="av">${d[0].split(' ').filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 3)}</div><div><h4>${d[0]}</h4><p>${d[1]}</p>${d[4] ? `<p class="aintro">${esc(d[4])}</p>` : ''}<p><a href="mailto:${d[2]}">${d[2]}</a></p>${d[3] ? `<p><a class="lnk" href="${d[3]}" target="_blank" rel="noopener noreferrer" title="LinkedIn profile of ${d[0]}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z" fill="#fff"/></svg> LinkedIn profile</a></p>` : ''}<p class="small">Co-developer, ${NICK} Wind &amp; Tornado Load Designer</p></div></div>`).join('')}</div>
-  <div class="grid2"><div class="card"><h4>About the software</h4><table><tbody>
+  $('authorsBody').innerHTML = `<div class="auth">${DEVS.map(d => `<div class="acard"><div><h4>${d[0]}</h4>${d[5] ? `<p class="role">${d[5]}</p>` : ''}<p>${d[1]}</p>${d[4] ? `<p class="aintro">${esc(d[4])}</p>` : ''}<p><a href="mailto:${d[2]}">${d[2]}</a></p>${d[3] ? `<p><a class="lnk" href="${d[3]}" target="_blank" rel="noopener noreferrer" title="LinkedIn profile of ${d[0]}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z" fill="#fff"/></svg> LinkedIn profile</a></p>` : ''}</div></div>`).join('')}</div>
+  <div class="card"><h4>About the software</h4><table><tbody>
   <tr><td>Product</td><td class="l">${NICK} Wind &amp; Tornado Load Designer</td></tr><tr><td>Version</td><td class="l">${APP_VER}</td></tr>
   <tr><td>Standard</td><td class="l">ASCE/SEI 7-22, Chapters 26–30 (wind) and 32 (tornado)</td></tr>
-  <tr><td>Scope</td><td class="l">Enclosed, partially enclosed and partially open buildings with flat, gable, hip and monoslope roofs; MWFRS (Ch. 27 and 28), C&amp;C (Ch. 30 Parts 1 and 2), parapets, overhangs, attached canopies; tornado loads (Ch. 32)</td></tr>
-  <tr><td>Outputs</td><td class="l">Interactive 3D and 2D load diagrams, coefficient and pressure tables, step-by-step calculations, PDF / Word / HTML report</td></tr></tbody></table></div>
-  <div class="card"><h4>Contact and citation</h4><p class="small">For technical questions, feedback or licensing, contact either author by email.</p>
-  <p class="small">Suggested citation in project reports:</p><div class="eq">Tahir, H. and Moeed, Q. A. (2026). ${NICK} Wind &amp; Tornado Load Designer, version ${APP_VER}. Calculation software for ASCE/SEI 7-22 wind and tornado loads.</div></div></div>`;
+  <tr><td>Scope</td><td class="l">Enclosed, partially enclosed and partially open buildings with flat, gable, hip and monoslope roofs; MWFRS Directional Procedure (Ch. 27), C&amp;C (Ch. 30 Parts 1 and 2), parapets, overhangs, attached canopies; tornado loads (Ch. 32)</td></tr>
+  <tr><td>Outputs</td><td class="l">Interactive 3D and 2D load diagrams, coefficient and pressure tables, step-by-step calculations, PDF / Word / HTML report</td></tr></tbody></table></div>`;
 }
 function renderParCalc() {
   const el = $('parCalc'), i = S.inp;
@@ -2167,7 +2036,7 @@ body{margin:0;background:#e9edf2;font:12.5px/1.55 Arial,Helvetica,sans-serif;col
 .rp .step{border-top:1px solid #dde3e8;padding:8px 0;page-break-inside:avoid}.rp .step h4 em{font-style:normal;color:#56616d;font-weight:400;font-size:11px;margin-left:6px}
 .rp .rfig{border:1px solid #dde3e8;border-radius:6px;margin:8px 0 2px;page-break-inside:avoid;padding:4px}.rp .rfig svg{width:100%;height:auto;display:block}.rp .cap{font-size:11px;color:#56616d;margin:2px 0 12px}.rp .cap b{color:#0b2e59}
 .rp .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rp .tile{border:1px solid #dde3e8;border-radius:6px;padding:6px 8px}.rp .tile b{display:block;font-size:15px}.rp .tile span{font-size:10.5px;color:#56616d}.rp .tile.key{background:#ffd84a;border-color:#ffd84a}
-.rp .w{color:#0f766e}.rp .t{color:#b45309}.rp .ok{color:#0f766e;font-weight:700}.rp .no{color:#c1121f;font-weight:700}.rp .note,.rp .warn{border-left:3px solid #dde3e8;padding:4px 10px;margin:6px 0;font-size:11.5px}.rp .warn{border-color:#b45309}
+.rp .zleg td.sw{width:16px;padding-right:0}.rp .zleg td.sw i{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid #dde3e8;vertical-align:middle}.rp .w{color:#0f766e}.rp .t{color:#b45309}.rp .ok{color:#0f766e;font-weight:700}.rp .no{color:#c1121f;font-weight:700}.rp .note,.rp .warn{border-left:3px solid #dde3e8;padding:4px 10px;margin:6px 0;font-size:11.5px}.rp .warn{border-color:#b45309}
 .rp .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rp ul.refs,.rp ol{padding-left:18px}.rp .card{border:1px solid #dde3e8;border-radius:6px;padding:0;margin:8px 0;overflow:hidden}
 .rp .athead{display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:11px;padding:5px 8px}.rp .athead.w{background:#0f766e}.rp .athead.t{background:#b45309}.rp .athead.c{background:#0b2e59}
 .rp table.at tr.sec td{background:#eef3f9;font-weight:700;text-align:left}.rp table.at tr.tot td{font-weight:700;border-top:1.5px solid #101418}.rp table.at td.ga{background:#fff6d6;font-weight:700}
@@ -2221,13 +2090,11 @@ function buildReport() {
   md.value = keep; renderMWFRS(); richify($('mwTables'));
   const fig = (svg, num, cap) => svg ? `<div class="rfig">${svg}</div><p class="cap"><b>Figure ${num}.</b> ${cap}</p>` : '';
   let fn = 0; const F = (svg, cap) => svg ? fig(svg, ++fn, cap) : '';
-  const fm = $('flowMode'), fmKeep = fm.value;
-  fm.value = 'W'; const flowW = stageSvg(s => drawFlow(s), 860, 400); fm.value = 'T'; const flowT = stageSvg(s => drawFlow(s), 860, 400); fm.value = fmKeep; drawFlow();
   const f3d = stageSvg(s => draw3D(s), 860, 520), fsec = stageSvg(s => drawSection(s), 860, 420);
-  const fq = stageChart('svgQ'), fcp = stageChart('svgCp'), fgp = R.ch28 ? stageChart('svgGcpf') : '', fgcp = stageChart('svgGcp', 860, 420);
+  const fq = stageChart('svgQ'), fcp = stageChart('svgCp'), fgcp = stageChart('svgGcp', 860, 420);
   const fzr = stageSvg(s => drawZRoof(s), 860, 520), fzw = stageSvg(s => drawZWall(s), 860, 480), fzp = R.ccPar ? stageSvg(s => drawZPar(s), 860, 600) : '', fzo = (i.oh > 0 || R.canopy) ? stageSvg(s => drawZOh(s), 860, 380) : '';
   const logo = document.querySelector('header .logo').outerHTML.replace('class="logo"', 'class="logo"');
-  const secs = [['s1', 'Project information and design basis'], ['s2', 'Building geometry and input parameters'], ['s3', 'Wind and tornado loading concepts'], ['s4', 'Velocity pressure'], ['s5', 'Main wind force resisting system (MWFRS)'], ['s6', 'Components and cladding (C&C)'], ...(R.ccPar ? [['s7', 'Parapets']] : []), ['s8', 'Tornado loads (Chapter 32)'], ['s9', 'Wind vs tornado comparison'], ['s10', 'Step-by-step calculations'], ['s11', 'References and limitations'], ['s12', 'Terms and conditions'], ['s13', 'Disclaimer']];
+  const secs = [['s1', 'Project information and design basis'], ['s2', 'Building geometry and input parameters'],['s4', 'Velocity pressure'], ['s5', 'Main wind force resisting system (MWFRS)'], ['s6', 'Components and cladding (C&C)'], ...(R.ccPar ? [['s7', 'Parapets']] : []), ['s8', 'Tornado loads (Chapter 32)'], ['s9', 'Wind vs tornado comparison'], ['s10', 'Step-by-step calculations'], ['s11', 'References and limitations'], ['s12', 'Terms and conditions'], ['s13', 'Disclaimer']];
   const num = id => secs.findIndex(s => s[0] === id) + 1;
   const H = (id) => `<h2 id="${id}" class="pb">${num(id)}. ${esc(secs.find(s => s[0] === id)[1])}</h2>`;
   let h = `<div class="rp">
@@ -2235,18 +2102,17 @@ function buildReport() {
 <div class="title">WIND AND TORNADO<br>DESIGN LOAD REPORT</div><div class="subtitle">Main wind force resisting system · Components and cladding · Parapets · ASCE/SEI 7-22 Chapters 26–30 and 32</div>
 <div class="proj">${v('rpProj')}</div>
 <table class="meta"><tr><td>Project number</td><td>${v('rpNo')}</td></tr><tr><td>Client</td><td>${v('rpClient')}</td></tr><tr><td>Site address</td><td>${v('rpLoc')}</td></tr><tr><td>Engineer of record</td><td>${v('rpEor')}</td></tr><tr><td>Prepared by</td><td>${v('rpBy')}</td></tr><tr><td>Checked by</td><td>${v('rpChk')}</td></tr><tr><td>Revision</td><td>${v('rpRev')}</td></tr><tr><td>Date of issue</td><td>${today}</td></tr><tr><td>Units</td><td>${SI() ? 'SI (m, m/s, kPa, kN)' : 'US customary (ft, mph, psf, kips)'}</td></tr></table>
-<div class="cfoot">Software developed by ${DEVS.map(d => `<b>${d[0]}</b>, ${d[1]} (${d[2]})`).join(' and ')}.<br>This report is generated from the inputs listed in Section 2 and is valid only for those inputs. It shall be reviewed and sealed by the engineer of record before use.</div></section>
+<div class="cfoot">Software developed by ${DEVS.map(d => `<b>${d[0]}</b>, ${d[5]} (${d[2]})`).join(' and ')}.<br>This report is generated from the inputs listed in Section 2 and is valid only for those inputs. It shall be reviewed and sealed by the engineer of record before use.</div></section>
 <section><h2>Document control</h2><table><thead><tr><th class="l">Revision</th><th class="l">Date</th><th class="l">Description</th><th class="l">Prepared</th><th class="l">Checked</th></tr></thead><tbody><tr><td>${v('rpRev')}</td><td class="l">${today}</td><td class="l">Wind and tornado design loads</td><td class="l">${v('rpBy')}</td><td class="l">${v('rpChk')}</td></tr></tbody></table>
 <h2>Contents</h2><div class="toc"><ol><li><span>—</span><a href="#exec">Executive summary</a></li>${secs.map((s, k) => `<li><span>${k + 1}.</span><a href="#${s[0]}">${esc(s[1])}</a></li>`).join('')}</ol></div></section>
 <section><h2 id="exec" class="pb">Executive summary</h2>${execSummary()}</section>
-<section>${H('s1')}<table class="meta"><tr><td>Project</td><td>${v('rpProj')} (${v('rpNo')})</td></tr><tr><td>Client</td><td>${v('rpClient')}</td></tr><tr><td>Site</td><td>${v('rpLoc')}</td></tr><tr><td>Design standard</td><td>ASCE/SEI 7-22, Minimum Design Loads and Associated Criteria for Buildings and Other Structures — Chapters 26 to 30 (wind) and Chapter 32 (tornado)</td></tr><tr><td>MWFRS procedures</td><td>Directional Procedure (Ch. 27)${R.ch28 ? '; Envelope Procedure for low-rise buildings (Ch. 28) — wind only' : ''}</td></tr><tr><td>C&amp;C procedure</td><td>${g.h <= 60 ? 'Ch. 30 Part 1 (h ≤ 60 ft)' : 'Ch. 30 Part 2 (h > 60 ft)'}; parapets Sec. 30.6; overhangs Sec. 30.7; canopies Sec. 30.9</td></tr><tr><td>Load level</td><td>Strength level (ultimate). LRFD: 1.0W; ASD: 0.6W (ASCE/SEI 7-22 Chapter 2)</td></tr><tr><td>Sign convention</td><td>+ toward the surface, − away from the surface</td></tr></table></section>
+<section>${H('s1')}<table class="meta"><tr><td>Project</td><td>${v('rpProj')} (${v('rpNo')})</td></tr><tr><td>Client</td><td>${v('rpClient')}</td></tr><tr><td>Site</td><td>${v('rpLoc')}</td></tr><tr><td>Design standard</td><td>ASCE/SEI 7-22, Minimum Design Loads and Associated Criteria for Buildings and Other Structures — Chapters 26 to 30 (wind) and Chapter 32 (tornado)</td></tr><tr><td>MWFRS procedures</td><td>Directional Procedure (Ch. 27)</td></tr><tr><td>C&amp;C procedure</td><td>${g.h <= 60 ? 'Ch. 30 Part 1 (h ≤ 60 ft)' : 'Ch. 30 Part 2 (h > 60 ft)'}; parapets Sec. 30.6; overhangs Sec. 30.7; canopies Sec. 30.9</td></tr><tr><td>Load level</td><td>Strength level (ultimate). LRFD: 1.0W; ASD: 0.6W (ASCE/SEI 7-22 Chapter 2)</td></tr><tr><td>Sign convention</td><td>+ toward the surface, − away from the surface</td></tr></table></section>
 <section>${H('s2')}<p>${esc({ flat: 'Flat', gable: 'Gable', hip: 'Hip', mono: 'Monoslope' }[i.roof])} roof, L = ${fu('L', i.L)}, W = ${fu('L', i.W)}, eave height h_e = ${fu('L', i.he)}, roof angle θ = ${nf(g.theta, 2)}° (calculated from the roof geometry), mean roof height ${fu('L', g.hMean)}, h used = ${fu('L', g.h)}.</p>${inputsTable()}${R.warn.map(w => `<div class="warn">${esc(w)}</div>`).join('')}</section>
-<section>${H('s3')}${F(flowW, 'Straight-line wind: boundary-layer profile, stagnation on the windward wall, separation and suction on the roof, wake and internal pressure.')}${F(flowT, 'Tornado: uniform velocity with height, vertical winds (K_vT) and atmospheric pressure change (GC_piT).')}<div class="small">${$('flowSub').innerHTML}</div></section>
 <section>${H('s4')}${F(fq, 'Velocity pressure with height, q_z (Eq. 26.10-1) and q_zT (Eq. 32.10-1).')}
 <table><thead><tr><th>z</th><th>K_z</th><th>K_zt</th><th>q_z</th><th>K_zTor</th><th>q_zT</th></tr></thead><tbody>${[15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400].filter(z => z <= Math.max(g.ridge, 15) * 1.01 || z === 15).concat([g.h]).sort((a, b) => a - b).map(z => `<tr><td>${fu('L', z)}${Math.abs(z - g.h) < 1e-6 ? ' (h)' : ''}</td><td>${nf(R.KzAt(z), 3)}</td><td>${nf(R.KztAt(z).Kzt, 3)}</td><td>${fu('P', R.qz(z))}</td><td>${nf(ENG.KzTor(z), 3)}</td><td>${fu('P', R.qzT(z))}</td></tr>`).join('')}</tbody></table></section>
 <section>${H('s5')}${F(f3d, `3D model — ${esc($('vSet').selectedOptions[0].text)}, ${esc($('vHaz').selectedOptions[0].text.toLowerCase())}. Extruded contours: depth proportional to |p|; red = toward the surface, blue = away.`)}${F(fsec, esc($('secTitle').textContent) + '. Net design pressures including internal pressure.')}
-${mw.join('')}${F(fcp, 'Fig. 27.3-1 roof C_p vs roof angle at the current h/L.')}${$('lcTables').innerHTML}<h3>Envelope Procedure (Chapter 28)</h3>${$('ch28Tables').innerHTML}${F(fgp, 'Fig. 28.3-1 (GC_pf) vs roof angle, Load Case 1.')}</section>
-<section>${H('s6')}<p>${$('ccLead').innerHTML}</p>${F(fzr, esc($('zRoofT').textContent) + ' — ' + esc($('zRoofS').textContent))}${F(fzw, esc($('zWallT').textContent) + ' — ' + esc($('zWallS').textContent))}
+${mw.join('')}${F(fcp, 'Fig. 27.3-1 roof C_p vs roof angle at the current h/L.')}${$('lcTables').innerHTML}</section>
+<section>${H('s6')}<p>${$('ccLead').innerHTML}</p>${F(fzr, esc($('zRoofT').textContent) + '. ' + esc($('zRoofS').textContent))}${$('zRoofL').innerHTML}${F(fzw, esc($('zWallT').textContent) + '. ' + esc($('zWallS').textContent))}${$('zWallL').innerHTML}
 ${$('ccTables').innerHTML}<h3>Coefficients and pressures vs effective wind area</h3><p class="small">${$('atLead').innerHTML}</p>${$('areaTables').innerHTML}${F(fgcp, esc($('gcpTitle').textContent))}${F(fzo, 'Roof overhang and attached canopy.')}</section>
 ${R.ccPar ? `<section>${H('s7')}${F(fzp, 'Parapet load cases, ASCE/SEI 7-22 Fig. 30.6-1 (' + ($('zfHaz').value === 'T' ? 'tornado' : 'wind') + ' values).')}${$('parCalc').innerHTML}</section>` : ''}
 <section>${H('s8')}${$('torBody').innerHTML}</section>
@@ -2254,7 +2120,7 @@ ${R.ccPar ? `<section>${H('s7')}${F(fzp, 'Parapet load cases, ASCE/SEI 7-22 Fig.
 <section>${H('s10')}${$('calcBody').innerHTML.replace(/ style="display: none;"/g, '')}</section>
 <section>${H('s11')}${REFS_HTML}</section>
 <section>${H('s12')}<ol>${TERMS.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>
-<section>${H('s13')}<p>${esc(DISCLAIMER)}</p><h3>About the software</h3><p>Wind &amp; Tornado Load Designer v${APP_VER} was developed by ${DEVS.map(d => `<b>${d[0]}</b>, ${d[1]} — ${d[2]}`).join('; ')}.</p></section>
+<section>${H('s13')}<p>${esc(DISCLAIMER)}</p><h3>About the software</h3><p>Wind &amp; Tornado Load Designer v${APP_VER} was developed by ${DEVS.map(d => `<b>${d[0]}</b> (${d[5]}), ${d[1]} — ${d[2]}`).join('; ')}.</p></section>
 </div>`;
   h = h.replace(/<select[\s\S]*?<\/select>/g, '');
   const tmp = document.createElement('div'); tmp.innerHTML = h; richify(tmp); return tmp.innerHTML;
@@ -2467,7 +2333,7 @@ $('rpDocx').addEventListener('click', exportDOCX);
 
 /* ---- theme (comment 1) ---- */
 function curTheme() { const d = document.documentElement.dataset.theme; return d || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-function setTheme(t, persist) { document.documentElement.dataset.theme = t; document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.th === t)); if (persist) { try { localStorage.setItem('wt722theme', t); } catch (e) { } } if (R) { redrawCharts(); drawZoneFigs(); drawFlow(); } }
+function setTheme(t, persist) { document.documentElement.dataset.theme = t; document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.th === t)); if (persist) { try { localStorage.setItem('wt722theme', t); } catch (e) { } } if (R) { redrawCharts(); drawZoneFigs();} }
 try { const t = localStorage.getItem('wt722theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { }
 document.querySelectorAll('#themeSeg button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.th, true)));
 document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.th === curTheme()));
@@ -2478,9 +2344,9 @@ document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('o
   let d = null;
   sp.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sp.setPointerCapture(e.pointerId); d = { x: e.clientX, w: document.querySelector('aside').getBoundingClientRect().width }; sp.classList.add('drag'); wrap.classList.remove('collapsed'); });
   sp.addEventListener('pointermove', e => { if (!d) return; const w = Math.max(260, Math.min(640, d.w + e.clientX - d.x)); wrap.style.setProperty('--side', w + 'px'); });
-  const end = () => { if (!d) return; d = null; sp.classList.remove('drag'); try { localStorage.setItem('wt722side', parseInt(getComputedStyle(wrap).getPropertyValue('--side'))); } catch (e) { } redrawCharts(); drawZoneFigs(); drawFlow(); };
+  const end = () => { if (!d) return; d = null; sp.classList.remove('drag'); try { localStorage.setItem('wt722side', parseInt(getComputedStyle(wrap).getPropertyValue('--side'))); } catch (e) { } redrawCharts(); drawZoneFigs();};
   sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
-  const tog = () => { wrap.classList.toggle('collapsed'); const c = wrap.classList.contains('collapsed'); $('sideBtn').textContent = c ? '›' : '‹'; $('sideBtn').setAttribute('aria-label', c ? 'Expand input panel' : 'Collapse input panel'); requestAnimationFrame(() => { redrawCharts(); drawZoneFigs(); drawFlow(); }); };
+  const tog = () => { wrap.classList.toggle('collapsed'); const c = wrap.classList.contains('collapsed'); $('sideBtn').textContent = c ? '›' : '‹'; $('sideBtn').setAttribute('aria-label', c ? 'Expand input panel' : 'Collapse input panel'); requestAnimationFrame(() => { redrawCharts(); drawZoneFigs();}); };
   sp.addEventListener('dblclick', tog); $('sideBtn').addEventListener('click', tog);
 }
 { const hd = document.querySelector('header'); new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', (getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px')).observe(hd); }
