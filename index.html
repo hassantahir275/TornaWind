@@ -31,6 +31,7 @@ header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px
 .ctab table{font-size:13px}.ctab td.ex{text-align:left;white-space:normal;color:var(--mute)}.ctab td.v{font-weight:700}.ctab tr.res td{background:color-mix(in srgb,var(--slab) 22%,transparent)}.ctab .cn{padding:6px 12px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
 .auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:12px 0 22px}.acard{border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:10px;padding:16px 18px;display:flex;gap:14px;align-items:center}
 .av{width:58px;height:58px;border-radius:50%;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}.acard h4{margin:0;font-size:17px}.acard p{margin:2px 0;color:var(--mute);font-size:13.5px}.acard a{color:var(--acc)}
+.acard p.aintro{color:var(--ink);line-height:1.5;margin:6px 0 8px}.acard a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600}.acard a.lnk svg{flex:none}
 .foot{margin-top:40px;border-top:3px solid var(--brand);padding:18px 0 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:18px 28px;font-size:12.5px;color:var(--mute);align-items:start}
 .foot .fb{display:flex;gap:10px;align-items:center}.foot .fb svg{width:38px;height:38px;flex:none}.foot b{color:var(--ink)}.foot a{color:var(--acc)}
 .foot .fa{display:grid;grid-template-columns:1fr 1fr;gap:10px}.foot .fa div{border-left:3px solid var(--brand);padding-left:10px;line-height:1.5}
@@ -49,7 +50,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .btn{font:600 13px Arial,Helvetica,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:8px 12px;min-height:36px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}
 .wrap{display:grid;grid-template-columns:var(--side,370px) 8px minmax(0,1fr);min-height:calc(100vh - 66px)}
-.wrap.collapsed{grid-template-columns:0 8px minmax(0,1fr)}.wrap.collapsed aside{display:none}
+.wrap.collapsed{grid-template-columns:8px minmax(0,1fr)}.wrap.collapsed aside{display:none}
 .split{position:sticky;top:var(--hdr,66px);height:calc(100vh - var(--hdr,66px));cursor:col-resize;background:var(--panel);border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;touch-action:none}
 .split::before{content:'';width:3px;height:44px;border-radius:2px;background:var(--mute);opacity:.5}
 .split:hover::before,.split.drag::before{background:var(--acc);opacity:1}
@@ -134,7 +135,7 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
 <header>
   <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14467f"/><stop offset="1" stop-color="#0b2e59"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lgB)"/><path d="M15 45 V31 L29 21 L43 31 V45 Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M22 45 V36 H29 V45" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 25 C 16 19, 22 15, 33 13" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/><path d="M8 33 C 12 31, 13 29, 14 28" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/><path d="M49 47 c 6 -2 6 -7 2 -9 c -5 -2 -9 3 -5 6 c 3 2 6 -1 4 -3" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/><path d="M47 18 h10 M49 23 h7 M51 28 h4" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/></svg><h1><span class="nick">HT·QAM</span> WIND &amp; TORNADO LOAD DESIGNER<small>ASCE/SEI 7-22 · Chapters 26–30 (Wind) and 32 (Tornado) · MWFRS · Components &amp; Cladding</small></h1></div>
   <div class="hctl"><label class="small" for="preset">Example building</label>
-  <select id="preset" style="width:auto;max-width:220px" title="Illustrative example buildings created for this tool – see References tab"></select>
+  <select id="preset" style="width:auto;max-width:220px" title="Illustrative example buildings created for this tool (not ASCE worked examples)"></select>
   <div class="seg" id="unitSeg"><button data-u="US" class="on">ft · mph · psf</button><button data-u="SI">m · m/s · kPa</button></div>
   <button class="btn" id="resetBtn">Reset</button>
   <div class="seg" id="themeSeg" title="Colour theme"><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div>
@@ -262,7 +263,7 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
 </section>
 
 <section class="tab" id="t-refs">
-  <h2>References, assumptions and limits</h2>
+  <h2>References and limits</h2>
   <div id="refsBody"></div>
 </section>
 <footer class="foot" id="appFoot"></footer>
@@ -1709,23 +1710,13 @@ $('calcSel').addEventListener('change', applyCalcSel);
 
 function renderRefs() {
   const notes = R.notes.map(n => `<li>${esc(n)}</li>`).join('');
-  REFS_HTML = `<h3>Example buildings (presets)</h3><p>The example buildings in the header are <b>illustrative cases written for this tool</b> to exercise specific provisions; they are not ASCE worked examples and their wind speeds (V, V<sub>T</sub>) are typical values only. For a real design, take V from Fig. 26.5-1 and V<sub>T</sub> from Figs. 32.5-1/32.5-2 or the ASCE Hazard Tool (asce7hazardtool.online) for the site, and confirm the risk category (Table 1.5-1). For independent worked examples see the ASCE <i>Guide to the Use of the Wind Load Provisions of ASCE 7</i> and the FEMA/ASCE tornado design guidance cited in Commentary C32.</p>
-${tbl(['Example', 'What it demonstrates'], Object.entries(PRESET_INFO).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="l">${esc(v)}</td></tr>`))}
-<h3>Clauses implemented</h3><ul class="refs">
+  REFS_HTML = `<h3>Clauses implemented</h3><ul class="refs">
 <li><b>Ch. 26</b> — Kz Table 26.10-1 (table or Note 1 formula, Table 26.11-1 constants α, z<sub>g</sub>); Kzt Fig. 26.8-1 (Eq. K<sub>zt</sub> = (1+K<sub>1</sub>K<sub>2</sub>K<sub>3</sub>)², evaluated at each height); Ke Table 26.9-1; q<sub>z</sub> Eq. 26.10-1 (no K<sub>d</sub>); G Eqs. 26.11-6 to 26.11-12; K<sub>d</sub> = 0.85 Table 26.6-1; (GC<sub>pi</sub>) Table 26.13-1 with R<sub>i</sub> Sec. 26.13.1.</li>
 <li><b>Ch. 27</b> — Eq. 27.3-1; Fig. 27.3-1 wall and roof C<sub>p</sub> with interpolation per Notes 2–3 and area reduction factor; overhang Sec. 27.3.3; parapets Eq. 27.3-3; load cases Fig. 27.3-8; minimum loads Sec. 27.1.5.</li>
 <li><b>Ch. 28</b> — Eq. 28.3-1, Fig. 28.3-1 load cases 1 and 2; K<sub>z</sub> = 0.70 minimum for Exposure B; torsion exception Sec. 28.3.2.</li>
 <li><b>Ch. 30</b> — Eq. 30.3-1, 30.4-1, 30.6-1, 30.7-1, 30.9-1; Figs. 30.3-1, 30.3-2A–G, 30.3-5A/B, 30.4-1, 30.6-1, 30.7-1, 30.9-1A/B, 30.9-2B; parapet Zone 3 → Zone 2 rule (Fig. 30.3-2A Note 5, Fig. 30.4-1 Note 7).</li>
 <li><b>Ch. 32</b> — Applicability Sec. 32.1.1, 32.5.2, Fig. 32.1-2; effective plan area Sec. 32.5.4; K<sub>dT</sub> Table 32.6-1; K<sub>zTor</sub> Table 32.10-1; q<sub>zT</sub> Eq. 32.10-1; G<sub>T</sub> Sec. 32.11; (GC<sub>piT</sub>) Table 32.13-1; K<sub>vT</sub> Table 32.14-1; Eqs. 32.15-1, 32.15-3, 32.17-1, -2, -4, -5, -6; load cases Sec. 32.15.5.</li></ul>
-<h3>Assumptions</h3><ul class="refs">
-<li>Rectangular plan, ridge parallel to L. Monoslope low eave at y = 0. Hip roofs have equal slopes on all faces (L ≥ W).</li>
-<li>Internal pressure uses q<sub>i</sub> = q<sub>h</sub> (conservative for partially enclosed buildings; Eq. 27.3-1 permits q<sub>i</sub> = q<sub>h</sub>). For tornado walls, q<sub>i</sub> = q<sub>zT</sub> at grade (K<sub>zTor</sub> = 1.0), the largest value.</li>
-<li>MWFRS horizontal forces integrate the windward wall in 12 height strips; gable-end triangles use q at their centroid; internal pressure cancels in base shear. Uplift sums roof pressures over plan area including internal pressure.</li>
-<li>Gust-effect factor for MWFRS is computed for each direction with that direction's B and L (rigid/flexible). Tornado G<sub>T</sub> uses Exposure C constants.</li>
-<li>C&amp;C coefficients are read from the code charts as straight lines on log(A) between their break points — identical to the equations in commentary Tables C30.3-1 to C30.3-10. Canopy and h &gt; 60 ft charts were digitised from the figures to 0.05.</li>
-<li>Wind C&amp;C design pressures are not less than ±16 psf (Sec. 30.2.2); no minimum is applied to tornado pressures (Ch. 32 gives none). Tables of pressure vs area are shown before the minimum.</li><li>Parapet front faces and the Note 5 positive roof values use the wall coefficients including the 10% reduction of Fig. 30.3-1 Note 5 (θ ≤ 10°); parapet back faces use the roof Zone 2/3 coefficients after Note 5.</li><li>Roofing membrane / rooftop M/E/P rows apply the external GC<sub>p</sub> only, without internal pressure (reference-workbook convention); confirm this is appropriate for the assembly.</li><li>Roof Zone 1′ uses the Zone 1 K<sub>vT</sub> (Table 32.14-1 lists Zones 1–3 only). Overhang K<sub>vT</sub> follows the adjacent roof zone.</li>
-<li>Hip roof with wind parallel to the ridge: hip ends taken as windward/leeward slopes, long slopes with distance zones.</li>
-<li>Zone geometry drawn in the plan and 3D views is for orientation; design values are taken per zone from the tables.</li>${notes}</ul>
+${notes ? `<h3>Notes for the current inputs</h3><ul class="refs">${notes}</ul>` : ''}
 <h3>Not covered</h3><ul class="refs"><li>Open buildings with free roofs (Figs. 27.3-4 to 27.3-7, 30.5-x), arched roofs and domes, stepped/multispan/sawtooth roofs, rooftop equipment, solar panels, signs, chimneys, tanks and other structures (Ch. 29), wind tunnel procedure (Ch. 31), and torsional pattern loads drawn for Ch. 28.</li>
 <li>Wind speed and tornado speed are inputs: read V from Fig. 26.5-1 and V<sub>T</sub> from Figs. 32.5-1/-2 (or the ASCE Hazard Tool) for your site.</li></ul>
 <p class="small">Results are a design aid. Verify against the governing edition and local amendments before use; the engineer of record is responsible for the design.</p>`;
@@ -2060,8 +2051,12 @@ $('zfHaz').addEventListener('change', () => drawZoneFigs());
 new ResizeObserver(() => drawFlow()).observe($('svgFlow'));
 
 /* ================= v2: parapet calculation, area tables, chips, footer ================= */
-const DEVS = [['Hassan Tahir', 'Structural Engineer', 'ehassantahir@gmail.com'], ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com']];
-const APP_VER = '2.0';
+// [name, title, email, LinkedIn URL, short introduction]
+const DEVS = [
+  ['Hassan Tahir', 'Structural Engineer', 'ehassantahir@gmail.com', 'https://www.linkedin.com/in/engrhassantahir/',
+    'Hassan Tahir is a structural engineer and co-developer of this software. He builds engineering software that turns code provisions such as the ASCE/SEI 7-22 wind and tornado requirements into transparent, traceable calculations, so engineers can check every number back to its clause.'],
+  ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com']];
+const APP_VER = '1.0.10';
 const TERMS = [
   'The software and its outputs are provided to qualified, licensed design professionals as a calculation aid. Use of the software constitutes acceptance of these terms.',
   'The user is solely responsible for the selection of input data (including basic wind speed V, tornado speed V_T, exposure, risk category, enclosure classification and topography), for confirming that the building falls within the scope of the procedures used, and for the review and approval of all results.',
@@ -2078,7 +2073,7 @@ function renderChips() {
     `<span class="chip">h = <b>${fu('L', g.h)}</b></span>`, `<span class="chip">Exposure <b>${i.exp}</b></span>`, `<span class="chip">Risk Category <b>${i.rc}</b></span>`,
     `<span class="chip">V = <b>${fu('V', i.V)}</b></span>`, `<span class="chip">V_T = <b>${fu('V', i.VT)}</b></span>`,
     `<span class="chip">${{ enclosed: 'Enclosed', partial: 'Partially enclosed', popen: 'Partially open' }[i.encl]}</span>`];
-  if ($('preset').value) c.push(`<span class="chip ex">Example building: ${esc($('preset').value)} (illustrative — see References)</span>`);
+  if ($('preset').value) c.push(`<span class="chip ex">Example building: ${esc($('preset').value)} (illustrative example — use site-specific V and V<sub>T</sub> for design)</span>`);
   $('modelLead').innerHTML = c.join('');
 }
 const NICK = 'HT·QAM';
@@ -2089,7 +2084,7 @@ function renderFooter() {
   <div>Design aid for licensed professionals. Pressures are strength-level and must be checked by the engineer of record. See <a href="#refs">References</a> for the terms and disclaimer, and <a href="#authors">Authors</a>.</div>`;
 }
 function renderAuthors() {
-  $('authorsBody').innerHTML = `<div class="auth">${DEVS.map(d => `<div class="acard"><div class="av">${d[0].split(' ').filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 3)}</div><div><h4>${d[0]}</h4><p>${d[1]}</p><p><a href="mailto:${d[2]}">${d[2]}</a></p><p class="small">Co-developer, ${NICK} Wind &amp; Tornado Load Designer</p></div></div>`).join('')}</div>
+  $('authorsBody').innerHTML = `<div class="auth">${DEVS.map(d => `<div class="acard"><div class="av">${d[0].split(' ').filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 3)}</div><div><h4>${d[0]}</h4><p>${d[1]}</p>${d[4] ? `<p class="aintro">${esc(d[4])}</p>` : ''}<p><a href="mailto:${d[2]}">${d[2]}</a></p>${d[3] ? `<p><a class="lnk" href="${d[3]}" target="_blank" rel="noopener noreferrer" title="LinkedIn profile of ${d[0]}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z" fill="#fff"/></svg> LinkedIn profile</a></p>` : ''}<p class="small">Co-developer, ${NICK} Wind &amp; Tornado Load Designer</p></div></div>`).join('')}</div>
   <div class="grid2"><div class="card"><h4>About the software</h4><table><tbody>
   <tr><td>Product</td><td class="l">${NICK} Wind &amp; Tornado Load Designer</td></tr><tr><td>Version</td><td class="l">${APP_VER}</td></tr>
   <tr><td>Standard</td><td class="l">ASCE/SEI 7-22, Chapters 26–30 (wind) and 32 (tornado)</td></tr>
@@ -2232,7 +2227,7 @@ function buildReport() {
   const fq = stageChart('svgQ'), fcp = stageChart('svgCp'), fgp = R.ch28 ? stageChart('svgGcpf') : '', fgcp = stageChart('svgGcp', 860, 420);
   const fzr = stageSvg(s => drawZRoof(s), 860, 520), fzw = stageSvg(s => drawZWall(s), 860, 480), fzp = R.ccPar ? stageSvg(s => drawZPar(s), 860, 600) : '', fzo = (i.oh > 0 || R.canopy) ? stageSvg(s => drawZOh(s), 860, 380) : '';
   const logo = document.querySelector('header .logo').outerHTML.replace('class="logo"', 'class="logo"');
-  const secs = [['s1', 'Project information and design basis'], ['s2', 'Building geometry and input parameters'], ['s3', 'Wind and tornado loading concepts'], ['s4', 'Velocity pressure'], ['s5', 'Main wind force resisting system (MWFRS)'], ['s6', 'Components and cladding (C&C)'], ...(R.ccPar ? [['s7', 'Parapets']] : []), ['s8', 'Tornado loads (Chapter 32)'], ['s9', 'Wind vs tornado comparison'], ['s10', 'Step-by-step calculations'], ['s11', 'Assumptions, references and limitations'], ['s12', 'Terms and conditions'], ['s13', 'Disclaimer']];
+  const secs = [['s1', 'Project information and design basis'], ['s2', 'Building geometry and input parameters'], ['s3', 'Wind and tornado loading concepts'], ['s4', 'Velocity pressure'], ['s5', 'Main wind force resisting system (MWFRS)'], ['s6', 'Components and cladding (C&C)'], ...(R.ccPar ? [['s7', 'Parapets']] : []), ['s8', 'Tornado loads (Chapter 32)'], ['s9', 'Wind vs tornado comparison'], ['s10', 'Step-by-step calculations'], ['s11', 'References and limitations'], ['s12', 'Terms and conditions'], ['s13', 'Disclaimer']];
   const num = id => secs.findIndex(s => s[0] === id) + 1;
   const H = (id) => `<h2 id="${id}" class="pb">${num(id)}. ${esc(secs.find(s => s[0] === id)[1])}</h2>`;
   let h = `<div class="rp">
@@ -2485,7 +2480,7 @@ document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('o
   sp.addEventListener('pointermove', e => { if (!d) return; const w = Math.max(260, Math.min(640, d.w + e.clientX - d.x)); wrap.style.setProperty('--side', w + 'px'); });
   const end = () => { if (!d) return; d = null; sp.classList.remove('drag'); try { localStorage.setItem('wt722side', parseInt(getComputedStyle(wrap).getPropertyValue('--side'))); } catch (e) { } redrawCharts(); drawZoneFigs(); drawFlow(); };
   sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
-  const tog = () => { wrap.classList.toggle('collapsed'); $('sideBtn').textContent = wrap.classList.contains('collapsed') ? '›' : '‹'; requestAnimationFrame(() => { redrawCharts(); drawZoneFigs(); drawFlow(); }); };
+  const tog = () => { wrap.classList.toggle('collapsed'); const c = wrap.classList.contains('collapsed'); $('sideBtn').textContent = c ? '›' : '‹'; $('sideBtn').setAttribute('aria-label', c ? 'Expand input panel' : 'Collapse input panel'); requestAnimationFrame(() => { redrawCharts(); drawZoneFigs(); drawFlow(); }); };
   sp.addEventListener('dblclick', tog); $('sideBtn').addEventListener('click', tog);
 }
 { const hd = document.querySelector('header'); new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', (getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px')).observe(hd); }

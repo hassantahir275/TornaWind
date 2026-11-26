@@ -39,6 +39,12 @@ if ($Version) {
 }
 $Version = ($pkgText | ConvertFrom-Json).version
 $tag = "v$Version"
+
+# Keep the version shown inside the app (footer, Authors tab, report) in step.
+$htmlPath = Join-Path $root 'index.html'
+$html = [IO.File]::ReadAllText($htmlPath)
+$html2 = [regex]::Replace($html, "const APP_VER = '[^']*';", "const APP_VER = '$Version';", 1)
+if ($html2 -ne $html) { [IO.File]::WriteAllText($htmlPath, $html2, (New-Object Text.UTF8Encoding $false)) }
 if (Test-Native gh @('release', 'view', $tag)) { throw "Release $tag already exists on GitHub. Use a higher -Version." }
 Write-Host "Releasing TornaWind $Version" -ForegroundColor Cyan
 
