@@ -1,7 +1,7 @@
 {
   "name": "tornawind",
   "productName": "TornaWind",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Wind and tornado design loads to ASCE/SEI 7-22",
   "author": "Hassan Tahir; Qazi Abdul Moeed",
   "main": "main.js",

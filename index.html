@@ -919,7 +919,7 @@ function syncSlope() { // compute θ from the chosen definition (comment 6)
 }
 function fromTheta(i, keepMode) { const t = Math.tan(i.theta * D2R); if (!keepMode || i.slopeMode !== 'ridge') i.ridgeH = i.he + runOf(i) * t; if (!keepMode || i.slopeMode !== 'pitch') i.pitch = 12 * t; }
 function renderInputs() {
-  $('inputs').innerHTML = `<div class="inhd"><h2>Input fields</h2><p>Enter the site, building and design data below. All results update as you type.</p></div>` + FIELDS.map((g, gi) => `<details ${g.open ? 'open' : ''}><summary>${g.title}</summary>${g.items.map(fd => {
+  $('inputs').innerHTML = `<div class="inhd"><h2>Input Fields</h2></div>` + FIELDS.map((g, gi) => `<details ${g.open ? 'open' : ''}><summary>${g.title}</summary>${g.items.map(fd => {
     const vis = !fd.show || fd.show(S.inp);
     if (!vis) return '';
     if (fd.c) return `<div class="f ck"><input type="checkbox" id="in_${fd.id}" ${S.inp[fd.id] ? 'checked' : ''}><label for="in_${fd.id}">${fd.l}</label></div>`;
@@ -1896,7 +1896,7 @@ function drawZOh(svgEl) {
   parts.forEach((pt, k) => {
     const x0 = k * cw, mid = x0 + cw / 2;
     if (pt === 'oh') {
-      o += T_(mid, 18, 'Roof overhang (Fig. 30.7-1)', { a: 'middle', b: true, fs: 13 });
+      o += T_(mid, 18, 'Roof Overhang (Fig. 30.7-1)', { a: 'middle', b: true, fs: 13 });
       const th = Math.max(R.geom.theta, 4) * Math.PI / 180, wallX = x0 + cw * 0.62, eaveY = 120, len = cw * 0.42;
       const rx0 = wallX - len, ry0 = eaveY + Math.tan(th) * (len * 0.5), rx1 = wallX + cw * 0.3, ry1 = eaveY - Math.tan(th) * cw * 0.3;
       o += LN(rx0, ry0, rx1, ry1, 'var(--ink)', 4) + LN(wallX, eaveY + Math.tan(th) * 0 + 2, wallX, Hd - 70, 'var(--ink)', 5);
@@ -1907,7 +1907,7 @@ function drawZOh(svgEl) {
       ohRows.forEach(r => { ty += 16; o += T_(x0 + 12, ty, `Zone ${r.zone}: GCp ${sg(r.gNeg)} → ${fp(r[haz].neg)} ${un('P')}`, { fs: 11.5, c: '#0b4f8a' }); });
     } else {
       const c = R.canopy;
-      o += T_(mid, 18, `Attached canopy (Fig. 30.9-${R.geom.h <= 60 ? 1 : 2}B)`, { a: 'middle', b: true, fs: 13 });
+      o += T_(mid, 18, `Attached Canopy (Fig. 30.9-${R.geom.h <= 60 ? 1 : 2}B)`, { a: 'middle', b: true, fs: 13 });
       const gY = Hd - 74, wallX = x0 + cw * 0.64, topY = 40, s2 = (gY - topY) / i.he, cy = gY - i.hc * s2, cl = cw * 0.5;
       o += LN(x0 + 10, gY, x0 + cw - 10, gY, 'var(--mute)', 2) + `<rect x="${wallX}" y="${topY}" width="${cw * 0.16}" height="${gY - topY}" style="fill:var(--face);stroke:var(--ink)" stroke-width="1.5"/>`;
       o += `<rect x="${wallX - cl}" y="${cy - 4}" width="${cl}" height="8" style="fill:var(--ink)"/>`;
@@ -1928,8 +1928,9 @@ $('zfHaz').addEventListener('change', () => drawZoneFigs());
 const DEVS = [
   ['Hassan Tahir', 'Structural Engineer', 'ehassantahir@gmail.com', 'https://www.linkedin.com/in/engrhassantahir/',
     'Hassan Tahir is a structural engineer and the founder of this software. He builds engineering software that turns code provisions such as the ASCE/SEI 7-22 wind and tornado requirements into transparent, traceable calculations, so engineers can check every number back to its clause.', 'Founder'],
-  ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com', null, null, 'Co-founder']];
-const APP_VER = '1.0.12';
+  ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com', 'https://pk.linkedin.com/in/qazi-abdul-moeed-16111913a',
+    'Qazi Abdul Moeed is a structural engineer with 10 years of experience and the co-founder of this software. He has contributed to the making of this tool.', 'Co-founder']];
+const APP_VER = '1.0.13';
 const TERMS = [
   'The software and its outputs are provided to qualified, licensed design professionals as a calculation aid. Use of the software constitutes acceptance of these terms.',
   'The user is solely responsible for the selection of input data (including basic wind speed V, tornado speed V_T, exposure, risk category, enclosure classification and topography), for confirming that the building falls within the scope of the procedures used, and for the review and approval of all results.',
@@ -2083,7 +2084,8 @@ function execSummary() {
   <h3>Key results</h3><table><thead><tr><th class="l">Effect</th><th>Wind</th><th>Tornado</th><th>Governs</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
   <h3>Conclusions</h3><ul class="refs">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
 }
-function buildReport() {
+function buildReport() { const t = document.createElement('div'); t.innerHTML = buildReportRaw(); titleCaseIn(t, TC_REPORT_SEL); return t.innerHTML; }
+function buildReportRaw() {
   const i = S.inp, g = R.geom, v = id => esc($(id).value || '—');
   const today = new Date().toISOString().slice(0, 10);
   // MWFRS tables for every direction
@@ -2352,6 +2354,33 @@ document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('o
   sp.addEventListener('dblclick', tog); $('sideBtn').addEventListener('click', tog);
 }
 { const hd = document.querySelector('header'); new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', (getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px')).observe(hd); }
+/* ---- Title Case for every heading and label: "Load set" -> "Load Set" ----
+   Leaves alone: symbols and single letters (p, q, h, a, L), units (ft, psf, mph...), words with
+   digits or capitals (C&C, kPa, 7-22), sub/superscripts, help notes (<i>) and short joining words. */
+const TC_SMALL = new Set('a an and as at but by for from in into of on or per the to vs via with nor'.split(' '));
+const TC_UNITS = new Set('ft psf mph kips kip m mm kn lb plf klf deg s'.split(' '));
+function tcText(s, st) {
+  return s.split(/(\s+)/).map(tok => {
+    if (!tok.trim()) return tok;
+    const first = st.first; st.first = false;
+    const m = tok.match(/^([^A-Za-z]*)([A-Za-z][a-z'’\-]*)(.*)$/);
+    if (!m || /[0-9_]/.test(tok)) return tok;
+    const [, pre, core, post] = m;
+    if (/^[A-Z]/.test(core) && !core.includes('-')) return tok; // already capitalised (or an acronym like MWFRS, C&C)
+    if (core.length === 1 || TC_UNITS.has(core) || /^[\/.]/.test(post) && TC_UNITS.has(core) || (!first && TC_SMALL.has(core))) return tok;
+    return pre + core.split('-').map((p, k) => p && !(k && TC_SMALL.has(p)) ? p[0].toUpperCase() + p.slice(1) : p).join('-') + post;
+  }).join('');
+}
+function titleCaseIn(root, sel) {
+  root.querySelectorAll(sel).forEach(el => {
+    const st = { first: true }, tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('sub,sup,i,.eq,code,option,select,input') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const v = tcText(n.data, st); if (v !== n.data) n.data = v; }
+  });
+}
+const TC_APP_SEL = 'main h2, main h3, main h4, aside h2, aside summary, aside .f > label, nav.tabs button, .vbar label > span, .rbar label > span, .tile .tt, .tile.key .big, .chips .chip:not(.ex), #legT, .chd > b, th, .athead, .zlcap, .vtools .btn, .hctl > label';
+const TC_REPORT_SEL = 'h1, h2, h3, h4, th, .chd > b, .athead, .zlcap, .toc a';
+{ let pend = false; const go = () => { pend = false; titleCaseIn(document, TC_APP_SEL); };
+  new MutationObserver(() => { if (!pend) { pend = true; requestAnimationFrame(go); } }).observe(document.body, { childList: true, subtree: true, characterData: true }); }
 /* ---- init ---- */
 document.querySelectorAll('#unitSeg button').forEach(x => x.classList.toggle('on', x.dataset.u === S.units));
 renderInputs(); run();
