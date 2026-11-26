@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HT·QAM Wind &amp; Tornado Load Designer — ASCE/SEI 7-22</title>
+<title>TornaWind — Wind &amp; Tornado Load Designer (ASCE/SEI 7-22)</title>
 <meta name="description" content="Wind (Ch. 26–30) and tornado (Ch. 32) design loads to ASCE/SEI 7-22: MWFRS, components and cladding, parapets, 3D pressure views, step-by-step calculations, PDF and Word reports.">
 <meta name="author" content="Hassan Tahir; Qazi Abdul Moeed">
 <meta name="theme-color" content="#0b2e59">
@@ -56,6 +56,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .split:hover::before,.split.drag::before{background:var(--acc);opacity:1}
 .split button{position:absolute;top:10px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 12px Arial;cursor:pointer;padding:0;left:-7px}
 aside{background:var(--panel);padding:10px 14px 40px;position:sticky;top:var(--hdr,66px);height:calc(100vh - var(--hdr,66px));overflow:auto}
+aside .inhd{position:sticky;top:-10px;z-index:2;background:var(--panel);margin:-10px -14px 4px;padding:14px 14px 10px;border-bottom:2px solid var(--brand)}
+aside .inhd h2{margin:0;font-size:18px;color:var(--brand);letter-spacing:.02em}aside .inhd p{margin:3px 0 0;font-size:12.5px;color:var(--mute);line-height:1.4}
 aside details{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:10px 0}
 aside summary{font-weight:700;font-size:14px;cursor:pointer;padding:6px 0;list-style:none;display:flex;justify-content:space-between}
 aside summary::after{content:'+';color:var(--mute)}aside details[open] summary::after{content:'–'}
@@ -137,7 +139,7 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
 </head>
 <body>
 <header>
-  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14467f"/><stop offset="1" stop-color="#0b2e59"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lgB)"/><path d="M15 45 V31 L29 21 L43 31 V45 Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M22 45 V36 H29 V45" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 25 C 16 19, 22 15, 33 13" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/><path d="M8 33 C 12 31, 13 29, 14 28" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/><path d="M49 47 c 6 -2 6 -7 2 -9 c -5 -2 -9 3 -5 6 c 3 2 6 -1 4 -3" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/><path d="M47 18 h10 M49 23 h7 M51 28 h4" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/></svg><h1><span class="nick">HT·QAM</span> WIND &amp; TORNADO LOAD DESIGNER<small>ASCE/SEI 7-22 · Chapters 26–30 (Wind) and 32 (Tornado) · MWFRS · Components &amp; Cladding</small></h1></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14467f"/><stop offset="1" stop-color="#0b2e59"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lgB)"/><path d="M15 45 V31 L29 21 L43 31 V45 Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M22 45 V36 H29 V45" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 25 C 16 19, 22 15, 33 13" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/><path d="M8 33 C 12 31, 13 29, 14 28" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/><path d="M49 47 c 6 -2 6 -7 2 -9 c -5 -2 -9 3 -5 6 c 3 2 6 -1 4 -3" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/><path d="M47 18 h10 M49 23 h7 M51 28 h4" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/></svg><h1><span class="nick">TORNAWIND</span> WIND &amp; TORNADO LOAD DESIGNER<small>ASCE/SEI 7-22 · Chapters 26–30 (Wind) and 32 (Tornado) · MWFRS · Components &amp; Cladding</small></h1></div>
   <div class="hctl"><label class="small" for="preset">Example building</label>
   <select id="preset" style="width:auto;max-width:220px" title="Illustrative example buildings created for this tool (not ASCE worked examples)"></select>
   <div class="seg" id="unitSeg"><button data-u="US" class="on">ft · mph · psf</button><button data-u="SI">m · m/s · kPa</button></div>
@@ -255,7 +257,7 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
 
 <section class="tab" id="t-authors">
   <h2>About the authors</h2>
-  <p class="lead">HT·QAM Wind &amp; Tornado Load Designer is developed and maintained by two structural engineers.</p>
+  <p class="lead">TornaWind, the wind and tornado load designer, is developed and maintained by two structural engineers.</p>
   <div id="authorsBody"></div>
 </section>
 
@@ -917,7 +919,7 @@ function syncSlope() { // compute θ from the chosen definition (comment 6)
 }
 function fromTheta(i, keepMode) { const t = Math.tan(i.theta * D2R); if (!keepMode || i.slopeMode !== 'ridge') i.ridgeH = i.he + runOf(i) * t; if (!keepMode || i.slopeMode !== 'pitch') i.pitch = 12 * t; }
 function renderInputs() {
-  $('inputs').innerHTML = FIELDS.map((g, gi) => `<details ${g.open ? 'open' : ''}><summary>${g.title}</summary>${g.items.map(fd => {
+  $('inputs').innerHTML = `<div class="inhd"><h2>Input fields</h2><p>Enter the site, building and design data below. All results update as you type.</p></div>` + FIELDS.map((g, gi) => `<details ${g.open ? 'open' : ''}><summary>${g.title}</summary>${g.items.map(fd => {
     const vis = !fd.show || fd.show(S.inp);
     if (!vis) return '';
     if (fd.c) return `<div class="f ck"><input type="checkbox" id="in_${fd.id}" ${S.inp[fd.id] ? 'checked' : ''}><label for="in_${fd.id}">${fd.l}</label></div>`;
@@ -1927,7 +1929,7 @@ const DEVS = [
   ['Hassan Tahir', 'Structural Engineer', 'ehassantahir@gmail.com', 'https://www.linkedin.com/in/engrhassantahir/',
     'Hassan Tahir is a structural engineer and the founder of this software. He builds engineering software that turns code provisions such as the ASCE/SEI 7-22 wind and tornado requirements into transparent, traceable calculations, so engineers can check every number back to its clause.', 'Founder'],
   ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com', null, null, 'Co-founder']];
-const APP_VER = '1.0.11';
+const APP_VER = '1.0.12';
 const TERMS = [
   'The software and its outputs are provided to qualified, licensed design professionals as a calculation aid. Use of the software constitutes acceptance of these terms.',
   'The user is solely responsible for the selection of input data (including basic wind speed V, tornado speed V_T, exposure, risk category, enclosure classification and topography), for confirming that the building falls within the scope of the procedures used, and for the review and approval of all results.',
@@ -1947,17 +1949,17 @@ function renderChips() {
   if ($('preset').value) c.push(`<span class="chip ex">Example building: ${esc($('preset').value)} (illustrative example — use site-specific V and V<sub>T</sub> for design)</span>`);
   $('modelLead').innerHTML = c.join('');
 }
-const NICK = 'HT·QAM';
+const NICK = 'TornaWind';
 function renderFooter() {
   const logo = document.querySelector('header .logo').outerHTML;
-  $('appFoot').innerHTML = `<div class="fb">${logo}<div><b>${NICK} Wind &amp; Tornado Load Designer</b><br>Version ${APP_VER} · ASCE/SEI 7-22 · Chapters 26–30 and 32</div></div>
+  $('appFoot').innerHTML = `<div class="fb">${logo}<div><b>${NICK}</b> — Wind &amp; Tornado Load Designer<br>Version ${APP_VER} · ASCE/SEI 7-22 · Chapters 26–30 and 32</div></div>
   <div class="fa">${DEVS.map(d => `<div><b>${d[0]}</b><br>${d[5]}, ${d[1]}<br><a href="mailto:${d[2]}">${d[2]}</a></div>`).join('')}</div>
   <div>Design aid for licensed professionals. Pressures are strength-level and must be checked by the engineer of record. See <a href="#refs">References</a> for the terms and disclaimer, and <a href="#authors">Authors</a>.</div>`;
 }
 function renderAuthors() {
   $('authorsBody').innerHTML = `<div class="auth">${DEVS.map(d => `<div class="acard"><div><h4>${d[0]}</h4>${d[5] ? `<p class="role">${d[5]}</p>` : ''}<p>${d[1]}</p>${d[4] ? `<p class="aintro">${esc(d[4])}</p>` : ''}<p><a href="mailto:${d[2]}">${d[2]}</a></p>${d[3] ? `<p><a class="lnk" href="${d[3]}" target="_blank" rel="noopener noreferrer" title="LinkedIn profile of ${d[0]}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z" fill="#fff"/></svg> LinkedIn profile</a></p>` : ''}</div></div>`).join('')}</div>
   <div class="card"><h4>About the software</h4><table><tbody>
-  <tr><td>Product</td><td class="l">${NICK} Wind &amp; Tornado Load Designer</td></tr><tr><td>Version</td><td class="l">${APP_VER}</td></tr>
+  <tr><td>Product</td><td class="l">${NICK} — Wind &amp; Tornado Load Designer</td></tr><tr><td>Version</td><td class="l">${APP_VER}</td></tr>
   <tr><td>Standard</td><td class="l">ASCE/SEI 7-22, Chapters 26–30 (wind) and 32 (tornado)</td></tr>
   <tr><td>Scope</td><td class="l">Enclosed, partially enclosed and partially open buildings with flat, gable, hip and monoslope roofs; MWFRS Directional Procedure (Ch. 27), C&amp;C (Ch. 30 Parts 1 and 2), parapets, overhangs, attached canopies; tornado loads (Ch. 32)</td></tr>
   <tr><td>Outputs</td><td class="l">Interactive 3D and 2D load diagrams, coefficient and pressure tables, step-by-step calculations, PDF / Word / HTML report</td></tr></tbody></table></div>`;
@@ -2098,7 +2100,7 @@ function buildReport() {
   const num = id => secs.findIndex(s => s[0] === id) + 1;
   const H = (id) => `<h2 id="${id}" class="pb">${num(id)}. ${esc(secs.find(s => s[0] === id)[1])}</h2>`;
   let h = `<div class="rp">
-<section class="cover"><div class="top">${logo}<div><div class="brandname">${NICK} · WIND &amp; TORNADO LOAD DESIGNER</div><div class="brandsub">ASCE/SEI 7-22 · Version ${APP_VER}</div></div></div>
+<section class="cover"><div class="top">${logo}<div><div class="brandname">${NICK.toUpperCase()} · WIND &amp; TORNADO LOAD DESIGNER</div><div class="brandsub">ASCE/SEI 7-22 · Version ${APP_VER}</div></div></div>
 <div class="title">WIND AND TORNADO<br>DESIGN LOAD REPORT</div><div class="subtitle">Main wind force resisting system · Components and cladding · Parapets · ASCE/SEI 7-22 Chapters 26–30 and 32</div>
 <div class="proj">${v('rpProj')}</div>
 <table class="meta"><tr><td>Project number</td><td>${v('rpNo')}</td></tr><tr><td>Client</td><td>${v('rpClient')}</td></tr><tr><td>Site address</td><td>${v('rpLoc')}</td></tr><tr><td>Engineer of record</td><td>${v('rpEor')}</td></tr><tr><td>Prepared by</td><td>${v('rpBy')}</td></tr><tr><td>Checked by</td><td>${v('rpChk')}</td></tr><tr><td>Revision</td><td>${v('rpRev')}</td></tr><tr><td>Date of issue</td><td>${today}</td></tr><tr><td>Units</td><td>${SI() ? 'SI (m, m/s, kPa, kN)' : 'US customary (ft, mph, psf, kips)'}</td></tr></table>
@@ -2120,7 +2122,7 @@ ${R.ccPar ? `<section>${H('s7')}${F(fzp, 'Parapet load cases, ASCE/SEI 7-22 Fig.
 <section>${H('s10')}${$('calcBody').innerHTML.replace(/ style="display: none;"/g, '')}</section>
 <section>${H('s11')}${REFS_HTML}</section>
 <section>${H('s12')}<ol>${TERMS.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>
-<section>${H('s13')}<p>${esc(DISCLAIMER)}</p><h3>About the software</h3><p>Wind &amp; Tornado Load Designer v${APP_VER} was developed by ${DEVS.map(d => `<b>${d[0]}</b> (${d[5]}), ${d[1]} — ${d[2]}`).join('; ')}.</p></section>
+<section>${H('s13')}<p>${esc(DISCLAIMER)}</p><h3>About the software</h3><p>${NICK} — Wind &amp; Tornado Load Designer v${APP_VER} was developed by ${DEVS.map(d => `<b>${d[0]}</b> (${d[5]}), ${d[1]} — ${d[2]}`).join('; ')}.</p></section>
 </div>`;
   h = h.replace(/<select[\s\S]*?<\/select>/g, '');
   const tmp = document.createElement('div'); tmp.innerHTML = h; richify(tmp); return tmp.innerHTML;
@@ -2234,7 +2236,7 @@ async function exportPDF() {
     }
     const n = pdf.internal.getNumberOfPages();
     for (let p = 1; p <= n; p++) { pdf.setPage(p); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5); pdf.setTextColor(110); pdf.setDrawColor(200); pdf.line(MX, PH - 9.5, PW - MX, PH - 9.5);
-      pdf.text(`${NICK.replace('·', '-')} Wind & Tornado Load Designer v${APP_VER}  |  ${($('rpProj').value || 'Project')}  |  ASCE/SEI 7-22`, MX, PH - 6); pdf.text(`Page ${p} of ${n}`, PW - MX, PH - 6, { align: 'right' }); }
+      pdf.text(`${NICK} - Wind & Tornado Load Designer v${APP_VER}  |  ${($('rpProj').value || 'Project')}  |  ASCE/SEI 7-22`, MX, PH - 6); pdf.text(`Page ${p} of ${n}`, PW - MX, PH - 6, { align: 'right' }); }
     await saveFile(slugName('pdf'), pdf.output('blob'));
   } catch (e) { msg.textContent = 'PDF could not be created: ' + (e && e.message ? e.message : e); }
   finally { if (box) box.remove(); window.scrollTo(sx, sy); }
@@ -2306,7 +2308,7 @@ function htmlToDocx(root) {
   }
   const kids = walk(root, []);
   const foot = new D.Footer({ children: [new D.Paragraph({ border: { top: { style: D.BorderStyle.SINGLE, size: 4, color: 'C7CED6', space: 4 } }, tabStops: [{ type: D.TabStopType.RIGHT, position: 9900 }],
-    children: [new D.TextRun({ text: `${NICK} Wind & Tornado Load Designer v${APP_VER}  |  ${($('rpProj').value || 'Project')}  |  ASCE/SEI 7-22`, size: 15, color: '6E6E6E', font: 'Arial' }),
+    children: [new D.TextRun({ text: `${NICK} - Wind & Tornado Load Designer v${APP_VER}  |  ${($('rpProj').value || 'Project')}  |  ASCE/SEI 7-22`, size: 15, color: '6E6E6E', font: 'Arial' }),
       new D.TextRun({ children: ['\tPage ', D.PageNumber.CURRENT, ' of ', D.PageNumber.TOTAL_PAGES], size: 15, color: '6E6E6E', font: 'Arial' })] })] });
   return new D.Document({ creator: 'Hassan Tahir; Qazi Abdul Moeed', title: 'Wind and Tornado Design Load Report', description: 'ASCE/SEI 7-22 Chapters 26-30 and 32',
     styles: { default: { document: { run: { font: 'Arial', size: 19, color: '101418' }, paragraph: { spacing: { line: 264, lineRule: D.LineRuleType.AUTO } } } },
