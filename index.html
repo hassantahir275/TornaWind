@@ -132,7 +132,7 @@ table.at{font-size:12.5px}table.at th{background:var(--panel)}table.at tr.sec td
 .tab.measure{display:block!important;position:absolute!important;left:-30000px!important;top:0;width:1060px!important;visibility:hidden}
 .vtools .btn:focus{outline:none}.vtools .btn:focus-visible{outline:2px solid var(--acc)}
 .vtools .btn.on{background:var(--ink);color:var(--bg)}
-.paper{background:#fff;color:#101418;max-width:920px;margin:12px auto;padding:40px 48px 40px 52px;border:1px solid var(--line);border-left:14px solid #0b2e59;box-shadow:0 2px 18px rgba(0,0,0,.08);font:12.5px/1.55 Arial,Helvetica,sans-serif;--ink:#101418;--mute:#56616d;--line:#dde3e8;--panel:#f5f7f9;--bg:#fff;--face:#eef1f4;--wind:#0f766e;--tor:#b45309;--acc:#0b4f8a;--posL:#c1121f;--negL:#0b4f8a;--brand:#0b2e59;--slab:#ffd84a;color-scheme:light}
+.paper{background:#fff;color:#101418;max-width:920px;margin:12px auto;padding:40px 48px;border:1px solid var(--line);box-shadow:0 2px 18px rgba(0,0,0,.08);font:12.5px/1.55 Arial,Helvetica,sans-serif;--ink:#101418;--mute:#56616d;--line:#dde3e8;--panel:#f5f7f9;--bg:#fff;--face:#eef1f4;--wind:#0f766e;--tor:#b45309;--acc:#0b4f8a;--posL:#c1121f;--negL:#0b4f8a;--brand:#0b2e59;--slab:#ffd84a;color-scheme:light}
 .rbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.rbar label{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:2px;min-width:180px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -1930,7 +1930,7 @@ const DEVS = [
     'Hassan Tahir is a structural engineer and the founder of this software. He builds engineering software that turns code provisions such as the ASCE/SEI 7-22 wind and tornado requirements into transparent, traceable calculations, so engineers can check every number back to its clause.', 'Founder'],
   ['Qazi Abdul Moeed', 'Structural Engineer', 'qam81@outlook.com', 'https://pk.linkedin.com/in/qazi-abdul-moeed-16111913a',
     'Qazi Abdul Moeed is a structural engineer with 10 years of experience and the co-founder of this software. He has contributed to the making of this tool.', 'Co-founder']];
-const APP_VER = '1.0.13';
+const APP_VER = '1.0.14';
 const TERMS = [
   'The software and its outputs are provided to qualified, licensed design professionals as a calculation aid. Use of the software constitutes acceptance of these terms.',
   'The user is solely responsible for the selection of input data (including basic wind speed V, tornado speed V_T, exposure, risk category, enclosure classification and topography), for confirming that the building falls within the scope of the procedures used, and for the review and approval of all results.',
@@ -2028,7 +2028,7 @@ let stageN = 0;
 function stageChart(id, w = 860, h = 360) { const src = $(id); if (!src || !src._spec) return ''; return stageSvg(s => { s.id = id + '_rp' + (++stageN); s._spec = src._spec; drawChart(s); }, w, h); }
 const RCSS = `@page{size:A4;margin:16mm 14mm}
 body{margin:0;background:#e9edf2;font:12.5px/1.55 Arial,Helvetica,sans-serif;color:#101418}
-.paper{background:#fff;max-width:920px;margin:20px auto;padding:40px 48px 40px 52px;border-left:14px solid #0b2e59;box-shadow:0 2px 18px rgba(0,0,0,.08);--ink:#101418;--mute:#56616d;--line:#dde3e8;--panel:#f5f7f9;--bg:#fff;--face:#eef1f4;--wind:#0f766e;--tor:#b45309;--acc:#0b4f8a;--posL:#c1121f;--negL:#0b4f8a;--brand:#0b2e59;--slab:#ffd84a;color-scheme:light}
+.paper{background:#fff;max-width:920px;margin:20px auto;padding:40px 48px;box-shadow:0 2px 18px rgba(0,0,0,.08);--ink:#101418;--mute:#56616d;--line:#dde3e8;--panel:#f5f7f9;--bg:#fff;--face:#eef1f4;--wind:#0f766e;--tor:#b45309;--acc:#0b4f8a;--posL:#c1121f;--negL:#0b4f8a;--brand:#0b2e59;--slab:#ffd84a;color-scheme:light}
 .rp h1{font-size:28px;margin:0;color:#0b2e59;letter-spacing:.04em}.rp h2{font-size:17px;margin:30px 0 10px;color:#0b2e59;border-bottom:2px solid #0b2e59;padding-bottom:4px;letter-spacing:.02em;text-transform:uppercase;page-break-after:avoid}
 .rp h3{font-size:14px;margin:16px 0 6px;color:#0b2e59}.rp h4{font-size:13px;margin:10px 0 4px}
 .rp table{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums;margin:4px 0 10px}.rp th,.rp td{padding:4px 6px;border-bottom:1px solid #dde3e8;text-align:right;white-space:nowrap}
@@ -2052,8 +2052,8 @@ body{margin:0;background:#e9edf2;font:12.5px/1.55 Arial,Helvetica,sans-serif;col
 .rp .exec{background:#f3f7fc;border-left:4px solid #0b2e59;padding:10px 14px;border-radius:4px}
 .rp sub{font-size:75%}
 .rp .ctab{border:1px solid #dde3e8;border-radius:6px;margin:0 0 10px;page-break-inside:auto}.rp .ctab .chd{display:flex;justify-content:space-between;background:#eef3f9;padding:5px 8px;border-bottom:1px solid #dde3e8}.rp .ctab .chd b{color:#0b2e59}.rp .ctab .chd span{font-size:10.5px;color:#56616d}.rp .ctab td.ex{text-align:left;white-space:normal;color:#56616d}.rp .ctab td.v{font-weight:700}.rp .ctab tr.res td{background:#fff6d6}.rp .ctab .cn{padding:4px 8px;font-size:10.5px;color:#56616d}
-.paper.xp{max-width:none;margin:0;box-shadow:none;border:0;border-left:10px solid #0b2e59;padding:18px 20px 18px 24px}.paper.xp .rp .cover{min-height:940px}.paper.xp .rp td,.paper.xp .rp th{white-space:normal}
-@media print{body{background:#fff}.paper{margin:0;box-shadow:none;max-width:none;padding:0 0 0 14px;border-left-width:10px}}`;
+.paper.xp{max-width:none;margin:0;box-shadow:none;border:0;padding:18px 20px}.paper.xp .rp .cover{min-height:940px}.paper.xp .rp td,.paper.xp .rp th{white-space:normal}
+@media print{body{background:#fff}.paper{margin:0;box-shadow:none;max-width:none;padding:0}}`;
 { const st = document.createElement('style'); st.textContent = RCSS.split('\n').filter(l => l.startsWith('.rp') || l.startsWith('.paper.xp')).join('\n'); document.head.appendChild(st); }
 function inputsTable() {
   const rows = [];
@@ -2084,7 +2084,15 @@ function execSummary() {
   <h3>Key results</h3><table><thead><tr><th class="l">Effect</th><th>Wind</th><th>Tornado</th><th>Governs</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
   <h3>Conclusions</h3><ul class="refs">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
 }
-function buildReport() { const t = document.createElement('div'); t.innerHTML = buildReportRaw(); titleCaseIn(t, TC_REPORT_SEL); return t.innerHTML; }
+// Keep the report light on equations: drop the formula notes under tables and the formula inside one table label.
+function slimReport(root) {
+  const F = /\b(?:p|pT|pp|ppT)\s*=\s*\(?q|\(coefficient ratio\)/;
+  root.querySelectorAll('p,div.note,div.small').forEach(e => {
+    if (e.closest('table,.cap,.warn,.rfig,.exec') || e.classList.contains('cap')) return;
+    const t = e.textContent; if (!F.test(t)) return; const m = /^(.*?governs \(wind only\)\.)/.exec(t.trim()); if (/minimum net pressure/.test(t) && m) e.textContent = m[1]; else e.remove(); });
+  root.querySelectorAll('td').forEach(td => { if (/^qhT\s*=\s*0\.00256/.test(td.textContent.trim())) td.innerHTML = 'Tornado velocity pressure q<sub>hT</sub>'; });
+}
+function buildReport() { const t = document.createElement('div'); t.innerHTML = buildReportRaw(); titleCaseIn(t, TC_REPORT_SEL); slimReport(t); return t.innerHTML; }
 function buildReportRaw() {
   const i = S.inp, g = R.geom, v = id => esc($(id).value || '—');
   const today = new Date().toISOString().slice(0, 10);
@@ -2098,7 +2106,7 @@ function buildReportRaw() {
   const fq = stageChart('svgQ'), fcp = stageChart('svgCp'), fgcp = stageChart('svgGcp', 860, 420);
   const fzr = stageSvg(s => drawZRoof(s), 860, 520), fzw = stageSvg(s => drawZWall(s), 860, 480), fzp = R.ccPar ? stageSvg(s => drawZPar(s), 860, 600) : '', fzo = (i.oh > 0 || R.canopy) ? stageSvg(s => drawZOh(s), 860, 380) : '';
   const logo = document.querySelector('header .logo').outerHTML.replace('class="logo"', 'class="logo"');
-  const secs = [['s1', 'Project information and design basis'], ['s2', 'Building geometry and input parameters'],['s4', 'Velocity pressure'], ['s5', 'Main wind force resisting system (MWFRS)'], ['s6', 'Components and cladding (C&C)'], ...(R.ccPar ? [['s7', 'Parapets']] : []), ['s8', 'Tornado loads (Chapter 32)'], ['s9', 'Wind vs tornado comparison'], ['s10', 'Step-by-step calculations'], ['s11', 'References and limitations'], ['s12', 'Terms and conditions'], ['s13', 'Disclaimer']];
+  const secs = [['s1', 'Project information and design basis'], ['s2', 'Building geometry and input parameters'],['s4', 'Velocity pressure'], ['s5', 'Main wind force resisting system (MWFRS)'], ['s6', 'Components and cladding (C&C)'], ...(R.ccPar ? [['s7', 'Parapets']] : []), ['s8', 'Tornado loads (Chapter 32)'], ['s9', 'Wind vs tornado comparison'], ['s11', 'References and limitations'], ['s12', 'Terms and conditions'], ['s13', 'Disclaimer']];
   const num = id => secs.findIndex(s => s[0] === id) + 1;
   const H = (id) => `<h2 id="${id}" class="pb">${num(id)}. ${esc(secs.find(s => s[0] === id)[1])}</h2>`;
   let h = `<div class="rp">
@@ -2106,7 +2114,7 @@ function buildReportRaw() {
 <div class="title">WIND AND TORNADO<br>DESIGN LOAD REPORT</div><div class="subtitle">Main wind force resisting system · Components and cladding · Parapets · ASCE/SEI 7-22 Chapters 26–30 and 32</div>
 <div class="proj">${v('rpProj')}</div>
 <table class="meta"><tr><td>Project number</td><td>${v('rpNo')}</td></tr><tr><td>Client</td><td>${v('rpClient')}</td></tr><tr><td>Site address</td><td>${v('rpLoc')}</td></tr><tr><td>Engineer of record</td><td>${v('rpEor')}</td></tr><tr><td>Prepared by</td><td>${v('rpBy')}</td></tr><tr><td>Checked by</td><td>${v('rpChk')}</td></tr><tr><td>Revision</td><td>${v('rpRev')}</td></tr><tr><td>Date of issue</td><td>${today}</td></tr><tr><td>Units</td><td>${SI() ? 'SI (m, m/s, kPa, kN)' : 'US customary (ft, mph, psf, kips)'}</td></tr></table>
-<div class="cfoot">Software developed by ${DEVS.map(d => `<b>${d[0]}</b>, ${d[5]} (${d[2]})`).join(' and ')}.<br>This report is generated from the inputs listed in Section 2 and is valid only for those inputs. It shall be reviewed and sealed by the engineer of record before use.</div></section>
+</section>
 <section><h2>Document control</h2><table><thead><tr><th class="l">Revision</th><th class="l">Date</th><th class="l">Description</th><th class="l">Prepared</th><th class="l">Checked</th></tr></thead><tbody><tr><td>${v('rpRev')}</td><td class="l">${today}</td><td class="l">Wind and tornado design loads</td><td class="l">${v('rpBy')}</td><td class="l">${v('rpChk')}</td></tr></tbody></table>
 <h2>Contents</h2><div class="toc"><ol><li><span>—</span><a href="#exec">Executive summary</a></li>${secs.map((s, k) => `<li><span>${k + 1}.</span><a href="#${s[0]}">${esc(s[1])}</a></li>`).join('')}</ol></div></section>
 <section><h2 id="exec" class="pb">Executive summary</h2>${execSummary()}</section>
@@ -2121,7 +2129,6 @@ ${$('ccTables').innerHTML}<h3>Coefficients and pressures vs effective wind area<
 ${R.ccPar ? `<section>${H('s7')}${F(fzp, 'Parapet load cases, ASCE/SEI 7-22 Fig. 30.6-1 (' + ($('zfHaz').value === 'T' ? 'tornado' : 'wind') + ' values).')}${$('parCalc').innerHTML}</section>` : ''}
 <section>${H('s8')}${$('torBody').innerHTML}</section>
 <section>${H('s9')}<p>${esc($('cmpTitle').textContent)}. ${esc($('cmpLead').textContent)}</p>${$('cmpTables').innerHTML}</section>
-<section>${H('s10')}${$('calcBody').innerHTML.replace(/ style="display: none;"/g, '')}</section>
 <section>${H('s11')}${REFS_HTML}</section>
 <section>${H('s12')}<ol>${TERMS.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>
 <section>${H('s13')}<p>${esc(DISCLAIMER)}</p><h3>About the software</h3><p>${NICK} — Wind &amp; Tornado Load Designer v${APP_VER} was developed by ${DEVS.map(d => `<b>${d[0]}</b> (${d[5]}), ${d[1]} — ${d[2]}`).join('; ')}.</p></section>
@@ -2148,6 +2155,10 @@ function csvResults() {
 }
 async function saveFile(name, data) {
   const msg = $('rpMsg'); try { window.__lastExport = { name, size: typeof data === 'string' ? data.length : data.size }; window.__lastBlob = data; } catch (e) { }
+  if (window.tornawind && window.tornawind.saveFile) { // desktop app: native Save As + write from the main process
+    try { const r = await window.tornawind.saveFile(name, typeof data === 'string' ? data : await data.arrayBuffer());
+      msg.textContent = r.canceled ? 'Save cancelled.' : r.error ? 'Could not save: ' + r.error : 'Saved ' + r.path; } catch (e) { msg.textContent = 'Could not save: ' + (e && e.message ? e.message : e); }
+    return; }
   if (!DL && !window.claude) { // standalone website: normal browser download
     try { const blob = typeof data === 'string' ? new Blob([data], { type: /\.csv$/i.test(name) ? 'text/csv;charset=utf-8' : 'text/html;charset=utf-8' }) : data;
       const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -2167,27 +2178,36 @@ const libs = {};
 function loadScript(src) { if (!libs[src]) libs[src] = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => { delete libs[src]; no(new Error('Could not load ' + src)); }; document.head.appendChild(sc); }); return libs[src]; }
 function svgToPng(svgEl, scale = 2) {
   return new Promise(res => {
-    const vb = (svgEl.getAttribute('viewBox') || '0 0 64 64').trim().split(/[\s,]+/).map(Number), w = vb[2], h = vb[3];
-    let xml = new XMLSerializer().serializeToString(svgEl).replace(/var\((--[\w-]+)\)/g, (m, k) => XVARS[k] || '#101418');
-    const open = xml.slice(0, xml.indexOf('>'));
-    let tag = open.replace(/\s(width|height)="[^"]*"/g, '');
-    if (!/xmlns=/.test(tag)) tag = tag.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-    tag = tag.replace('<svg', `<svg width="${w}" height="${h}" font-family="Arial, Helvetica, sans-serif"`);
-    xml = tag + xml.slice(xml.indexOf('>'));
-    const img = new Image();
-    img.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(h * scale); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); try { res({ src: c.toDataURL('image/png'), w, h }); } catch (e) { res(null); } };
-    img.onerror = () => res(null); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    let done = false; const fin = v => { if (!done) { done = true; clearTimeout(tm); res(v); } };
+    const tm = setTimeout(() => fin(null), 8000); // never wait forever for one figure
+    try {
+      const vb = (svgEl.getAttribute('viewBox') || '0 0 64 64').trim().split(/[\s,]+/).map(Number), w = vb[2], h = vb[3];
+      if (!(w > 0 && h > 0)) return fin(null);
+      let xml = new XMLSerializer().serializeToString(svgEl).replace(/var\((--[\w-]+)\)/g, (m, k) => XVARS[k] || '#101418');
+      const open = xml.slice(0, xml.indexOf('>'));
+      let tag = open.replace(/\s(width|height)="[^"]*"/g, '');
+      if (!/xmlns=/.test(tag)) tag = tag.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      tag = tag.replace('<svg', `<svg width="${w}" height="${h}" font-family="Arial, Helvetica, sans-serif"`);
+      xml = tag + xml.slice(xml.indexOf('>'));
+      const img = new Image();
+      img.onload = () => { try { const c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(h * scale); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); fin({ src: c.toDataURL('image/png'), w, h }); } catch (e) { fin(null); } };
+      img.onerror = () => fin(null); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    } catch (e) { fin(null); }
   });
 }
-async function exportContainer(widthPx, imgMax) {
+async function exportContainer(widthPx, imgMax, offscreen) {
+  document.querySelectorAll('#xpHost').forEach(n => n.remove()); // never leave a stale copy on screen
   // dedicated light-theme copy of the report at the document origin (html2canvas-safe), removed afterwards
   const host = document.createElement('div'); host.className = 'paper xp'; host.id = 'xpHost';
-  host.style.cssText = `position:absolute;left:0;top:0;width:${widthPx}px;z-index:-1;box-sizing:border-box;pointer-events:none`;
+  host.style.cssText = offscreen ? `position:fixed;left:-30000px;top:0;width:${widthPx}px;box-sizing:border-box;pointer-events:none` : `position:absolute;left:0;top:0;width:${widthPx}px;z-index:-1;box-sizing:border-box;pointer-events:none`;
   host.innerHTML = buildReport().replace(/ style="display: none;"/g, '');
-  document.body.appendChild(host); fitReportFigs(host);
+  document.body.appendChild(host);
+  try {
+  fitReportFigs(host);
   for (const s of [...host.querySelectorAll('svg')]) { const r = await svgToPng(s, 2); if (!r) continue; const im = document.createElement('img'); im.src = r.src;
     const logo = s.classList.contains('logo'); const wpx = logo ? 64 : Math.min(imgMax, r.w); im.width = Math.round(wpx); im.height = Math.round(wpx * r.h / r.w); im.style.cssText = logo ? 'width:64px;height:64px' : 'width:100%;height:auto;display:block'; s.replaceWith(im); }
   await Promise.all([...host.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => { }) : null));
+  } catch (e) { host.remove(); throw e; }
   return { firstElementChild: host, remove() { host.remove(); } };
 }
 function slugName(ext) { return `${NICK.replace(/\W/g, '')}_Wind_Tornado_Report_${($('rpProj').value || 'project').replace(/[^\w-]+/g, '_').slice(0, 40)}.${ext}`; }
@@ -2212,7 +2232,7 @@ function pageBreaks(host, pageH) {
   }
   return out;
 }
-async function exportPDF() {
+async function exportPDFBrowser() {
   const msg = $('rpMsg'); msg.textContent = 'Preparing PDF…';
   let box; const sx = window.scrollX, sy = window.scrollY;
   try {
@@ -2238,7 +2258,7 @@ async function exportPDF() {
     }
     const n = pdf.internal.getNumberOfPages();
     for (let p = 1; p <= n; p++) { pdf.setPage(p); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5); pdf.setTextColor(110); pdf.setDrawColor(200); pdf.line(MX, PH - 9.5, PW - MX, PH - 9.5);
-      pdf.text(`${NICK} - Wind & Tornado Load Designer v${APP_VER}  |  ${($('rpProj').value || 'Project')}  |  ASCE/SEI 7-22`, MX, PH - 6); pdf.text(`Page ${p} of ${n}`, PW - MX, PH - 6, { align: 'right' }); }
+      pdf.text(`Page ${p} of ${n}`, PW - MX, PH - 6, { align: 'right' }); }
     await saveFile(slugName('pdf'), pdf.output('blob'));
   } catch (e) { msg.textContent = 'PDF could not be created: ' + (e && e.message ? e.message : e); }
   finally { if (box) box.remove(); window.scrollTo(sx, sy); }
@@ -2310,8 +2330,7 @@ function htmlToDocx(root) {
   }
   const kids = walk(root, []);
   const foot = new D.Footer({ children: [new D.Paragraph({ border: { top: { style: D.BorderStyle.SINGLE, size: 4, color: 'C7CED6', space: 4 } }, tabStops: [{ type: D.TabStopType.RIGHT, position: 9900 }],
-    children: [new D.TextRun({ text: `${NICK} - Wind & Tornado Load Designer v${APP_VER}  |  ${($('rpProj').value || 'Project')}  |  ASCE/SEI 7-22`, size: 15, color: '6E6E6E', font: 'Arial' }),
-      new D.TextRun({ children: ['\tPage ', D.PageNumber.CURRENT, ' of ', D.PageNumber.TOTAL_PAGES], size: 15, color: '6E6E6E', font: 'Arial' })] })] });
+    children: [      new D.TextRun({ children: ['\tPage ', D.PageNumber.CURRENT, ' of ', D.PageNumber.TOTAL_PAGES], size: 15, color: '6E6E6E', font: 'Arial' })] })] });
   return new D.Document({ creator: 'Hassan Tahir; Qazi Abdul Moeed', title: 'Wind and Tornado Design Load Report', description: 'ASCE/SEI 7-22 Chapters 26-30 and 32',
     styles: { default: { document: { run: { font: 'Arial', size: 19, color: '101418' }, paragraph: { spacing: { line: 264, lineRule: D.LineRuleType.AUTO } } } },
       paragraphStyles: [
@@ -2320,18 +2339,37 @@ function htmlToDocx(root) {
         { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: 'Arial', size: 20, bold: true, color: '101418' }, paragraph: { spacing: { before: 160, after: 80 }, outlineLevel: 2 } }] },
     sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, right: 1000, bottom: 1000, left: 1000, footer: 500 } } }, footers: { default: foot }, children: kids }] });
 }
-async function exportDOCX() {
+async function exportDOCXRun() {
   const msg = $('rpMsg'); msg.textContent = 'Preparing Word document…';
   let box;
   try {
     await loadScript('lib/docx.umd.js');
-    box = await exportContainer(760, 620);
+    box = await exportContainer(760, 620, true);
     const doc = htmlToDocx(box.firstElementChild.querySelector('.rp') || box.firstElementChild);
     const blob = await window.docx.Packer.toBlob(doc);
     await saveFile(slugName('docx'), blob);
   } catch (e) { msg.textContent = 'Word file could not be created: ' + (e && e.message ? e.message : e); console.error(e); }
   finally { if (box) box.remove(); }
 }
+function reportHtmlDoc(body) { return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wind & Tornado Design Load Report – ${esc($('rpProj').value)}</title><style>${RCSS}</style></head><body><div class="paper">${body}</div></body></html>`; }
+async function exportPDFNative() {
+  const msg = $('rpMsg'), T = window.tornawind;
+  const file = await T.pickSavePath(slugName('pdf'), 'pdf'); if (!file) { msg.textContent = 'Save cancelled.'; return; }
+  msg.textContent = 'Preparing PDF…'; await new Promise(r => setTimeout(r, 30)); // let the message paint
+  const body = buildReport().replace(/ style="display: none;"/g, '');
+  const r = await T.savePdf({ path: file, html: reportHtmlDoc(body), footer: '' });
+  msg.textContent = r && r.error ? 'PDF could not be created: ' + r.error : 'Saved ' + (r && r.path || file);
+}
+// Only one export at a time; buttons are disabled while it runs so a second click cannot start a second heavy job.
+let exporting = false;
+async function runExport(fn) {
+  if (exporting) return; exporting = true;
+  const ids = ['rpPdf', 'rpDocx', 'rpDl', 'rpCsv']; ids.forEach(id => { $(id).disabled = true; });
+  try { await fn(); } catch (e) { $('rpMsg').textContent = 'Export failed: ' + (e && e.message ? e.message : e); console.error(e); }
+  finally { exporting = false; ids.forEach(id => { $(id).disabled = false; }); }
+}
+function exportPDF() { return runExport(() => (window.tornawind && window.tornawind.savePdf) ? exportPDFNative() : exportPDFBrowser()); }
+function exportDOCX() { return runExport(exportDOCXRun); }
 $('rpPdf').addEventListener('click', exportPDF);
 $('rpDocx').addEventListener('click', exportDOCX);
 

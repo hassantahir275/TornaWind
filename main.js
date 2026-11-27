@@ -1,5 +1,5 @@
 // Desktop shell for the Wind & Tornado Load Designer (index.html).
-const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
+const { app, BrowserWindow, Menu, shell, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { autoUpdater } = require('electron-updater');
@@ -35,7 +35,8 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      spellcheck: false
+      spellcheck: false,
+      preload: path.join(__dirname, 'preload.js')
     }
   });
 
@@ -64,6 +65,83 @@ function createWindow() {
 
   buildMenu();
 }
+
+
+// ---------------------------------------------------------------------------
+// Report export. PDF is produced here with Chromium's native printer (fast,
+// vector, searchable text) instead of rasterising the page in the window,
+// which froze the app on long reports. Files are written from here too, so a
+// failure (e.g. the file is open in Word/Acrobat) is reported instead of hanging.
+// ---------------------------------------------------------------------------
+const FILTERS = {
+  pdf: [{ name: 'PDF document', extensions: ['pdf'] }],
+  docx: [{ name: 'Word document', extensions: ['docx'] }],
+  html: [{ name: 'HTML file', extensions: ['html'] }],
+  csv: [{ name: 'CSV file', extensions: ['csv'] }]
+};
+
+function safeName(n) {
+  return String(n || 'TornaWind_Report').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').slice(0, 120);
+}
+
+async function askSavePath(name, ext) {
+  const e = String(ext || path.extname(name).slice(1) || 'pdf').toLowerCase();
+  const r = await dialog.showSaveDialog(win, {
+    title: 'Save ' + safeName(name),
+    defaultPath: path.join(app.getPath('documents'), safeName(name)),
+    filters: FILTERS[e] || []
+  });
+  return r.canceled || !r.filePath ? null : r.filePath;
+}
+
+function friendlyWriteError(err) {
+  if (err && (err.code === 'EBUSY' || err.code === 'EPERM' || err.code === 'EACCES')) {
+    return 'The file could not be written. If it is open in Word or a PDF viewer, close it and try again, or choose another name or folder.';
+  }
+  return String(err && err.message || err);
+}
+
+ipcMain.handle('tw:pick-save-path', (_e, { name, ext }) => askSavePath(name, ext));
+
+ipcMain.handle('tw:save-file', async (_e, { name, data }) => {
+  try {
+    const file = await askSavePath(name);
+    if (!file) return { canceled: true };
+    await fs.promises.writeFile(file, typeof data === 'string' ? data : Buffer.from(data));
+    return { path: file };
+  } catch (err) { log('save-file error:', err && (err.stack || err)); return { error: friendlyWriteError(err) }; }
+});
+
+ipcMain.handle('tw:save-pdf', async (_e, { path: file, html, footer }) => {
+  let hidden = null, tmp = null;
+  try {
+    if (!file) return { error: 'No file name chosen.' };
+    tmp = path.join(app.getPath('temp'), 'tornawind-report-' + Date.now() + '.html');
+    await fs.promises.writeFile(tmp, html, 'utf8');
+    hidden = new BrowserWindow({
+      show: false, width: 900, height: 1200,
+      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false, spellcheck: false }
+    });
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const work = (async () => {
+      await hidden.loadFile(tmp);
+      return hidden.webContents.printToPDF({
+        pageSize: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
+        headerTemplate: '<span></span>',
+        footerTemplate: '<div style="font-family:Arial,Helvetica,sans-serif;font-size:7.5px;color:#6e6e6e;width:100%;padding:0 14mm;display:flex;justify-content:space-between;box-sizing:border-box">' +
+          '<span>' + esc(footer || '') + '</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>'
+      });
+    })();
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('PDF creation timed out.')), 90000));
+    const pdf = await Promise.race([work, timeout]);
+    await fs.promises.writeFile(file, pdf);
+    return { path: file };
+  } catch (err) { log('save-pdf error:', err && (err.stack || err)); return { error: friendlyWriteError(err) }; }
+  finally {
+    try { if (hidden && !hidden.isDestroyed()) hidden.destroy(); } catch (e) { }
+    try { if (tmp) fs.promises.unlink(tmp).catch(() => { }); } catch (e) { }
+  }
+});
 
 function buildMenu() {
   const template = [
